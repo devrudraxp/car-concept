@@ -1,0 +1,12 @@
+# Secrets must never be baked into the image — set them in Render env vars.
+.env
+.env.local
+.env.production
+
+# Runtime/ephemeral data (recreated in the container)
+*.log
+storage/logs/*.log
+storage/ratelimit/*
+uploads/cars/*
+!uploads/.gitkeep
+!uploads/.htaccess

@@ -1,0 +1,20 @@
+# Environment / secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Composer dependencies
+vendor/
+
+# User uploads (keep placeholders)
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+
+# Runtime storage
+storage/logs/*.log
+storage/cache/
+storage/ratelimit/
+
+# Logs
+*.log

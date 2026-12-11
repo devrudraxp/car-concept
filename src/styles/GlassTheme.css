@@ -1,0 +1,406 @@
+/* ============================================================
+   GlassTheme.css — Premium Frosted Glassmorphism design system
+   Centralised layer, imported LAST in src/main.jsx (after
+   Bootstrap + App.css) so these rules win at equal specificity.
+   UI/styling only: no content, routes, or logic changes.
+   Brand base preserved: near-black surfaces + gold accent,
+   Manrope / Cormorant Garamond typography.
+   ============================================================ */
+
+:root {
+  /* --- Frosted glass tokens (design-system starting point) --- */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.16);
+  --glass-active: rgba(255, 255, 255, 0.20);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: 24px;
+  --glass-radius: 24px;
+  --glass-text: #ffffff;
+  --glass-muted: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  /* Composite filter: blur token + saturate keeps the frosted
+     look rich over photography (used instead of plain blur). */
+  --glass-filter: blur(var(--glass-blur)) saturate(160%);
+  /* Modals/drawers need a stronger tint for text readability. */
+  --glass-bg-strong: rgba(16, 16, 20, 0.68);
+  --glass-dur: 0.3s;
+  --glass-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Ambient backdrop: something for the glass to refract ---------- */
+body::before {
+  background:
+    radial-gradient(1000px 560px at 10% -8%, rgba(200, 164, 93, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 90% 4%, rgba(96, 120, 220, 0.12), transparent 62%),
+    radial-gradient(850px 650px at 50% 110%, rgba(200, 164, 93, 0.09), transparent 62%),
+    linear-gradient(180deg, #0b0a09, #080808 42%, #0c0a08);
+}
+
+/* Opaque section bands become transparent so the ambient backdrop
+   (and hero/imagery) stays visible through the glass panels. */
+.curated-section, .brand-section, .why-section, .services-preview,
+.testimonial-home, .recently-viewed-section, .journal-section,
+.about-intro, .about-stats, .service-process, .contact-main,
+.related-articles, .vehicle-overview, .specification-section,
+.vehicle-emi, .vehicle-enquiry, .similar-section, .finance-guide,
+.story-scene {
+  background: transparent;
+}
+
+/* ---------- Core reusable glass panel ---------- */
+.glass-panel {
+  background: linear-gradient(150deg, var(--glass-hover), var(--glass-bg) 55%, rgba(255, 255, 255, 0.05));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  color: var(--glass-text);
+  transition: background var(--glass-dur) ease, border-color var(--glass-dur) ease, box-shadow var(--glass-dur) ease;
+}
+.glass-panel:hover {
+  background: linear-gradient(150deg, var(--glass-active), var(--glass-hover) 60%, rgba(255, 255, 255, 0.07));
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+/* Frosted containers reused across pages */
+.filter-panel, .emi-calculator, .enquiry-form-wrap, .affordability-planner,
+.newsletter-shell, .compare-tools, .catalogue-search, .catalogue-sort,
+.market-stats, .safety-panel, .empty-garage, .faq-contact-cta,
+.article-note, .workspace-loading span {
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.filter-panel, .emi-calculator, .enquiry-form-wrap, .newsletter-shell,
+.safety-panel, .faq-contact-cta { border-radius: var(--glass-radius); }
+.market-stats { border-radius: var(--glass-radius); overflow: hidden; }
+.affordability-planner { border-radius: var(--glass-radius); overflow: hidden; }
+.catalogue-search, .catalogue-sort { border-radius: 18px; }
+.compare-tools { border-radius: 20px; }
+.hero-feature-panel { border-radius: var(--glass-radius); }
+.hero-search { border-radius: var(--glass-radius); }
+
+/* ---------- Floating frosted header (sticky nav) ---------- */
+.site-header {
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  width: auto;
+  height: 72px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.045));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: height var(--glass-dur) ease, background var(--glass-dur) ease, border-color var(--glass-dur) ease, box-shadow var(--glass-dur) ease;
+}
+.site-header.scrolled {
+  height: 64px;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(150deg, rgba(24, 24, 26, 0.62), rgba(12, 12, 14, 0.52));
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.inner-page { padding-top: 104px; }
+.vehicle-anchor-nav { top: 88px; border-radius: 0 0 20px 20px; }
+
+/* Desktop nav: glass pill hover / highlighted active item */
+.desktop-nav a {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.82);
+  transition: background var(--glass-dur) ease, color var(--glass-dur) ease, border-color var(--glass-dur) ease;
+}
+.desktop-nav a:after { display: none; }
+.desktop-nav a:hover {
+  background: var(--glass-hover);
+  border-color: rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+.desktop-nav a.active {
+  background: var(--glass-active);
+  border-color: rgba(228, 202, 145, 0.35);
+  color: var(--gold-light);
+}
+
+/* Header icon actions as frosted glass chips */
+.header-icon, .icon-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.header-icon:hover, .icon-btn:hover { background: var(--glass-hover); }
+
+/* ---------- Mobile drawer = floating glass sidebar ---------- */
+.mobile-menu, .search-overlay, .mobile-filter-overlay { background: rgba(4, 4, 6, 0.55); }
+.mobile-menu-panel, .mobile-filter-panel {
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  height: auto;
+  width: min(420px, calc(100% - 24px));
+  border-radius: 28px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05) 55%, rgba(200, 164, 93, 0.06));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: none; /* scrolling kept, visible scrollbar hidden */
+}
+.mobile-menu-panel::-webkit-scrollbar,
+.mobile-filter-scroll::-webkit-scrollbar,
+.collection-tabs::-webkit-scrollbar,
+.category-pills::-webkit-scrollbar { display: none; }
+.collection-tabs, .category-pills { scrollbar-width: none; }
+.mobile-filter-panel { overflow: hidden; }
+.mobile-menu-panel nav { flex: 1 0 auto; } /* pushes garage / sign-in / logout group to the foot */
+.mobile-menu-panel nav a {
+  border-bottom: 0;
+  border-radius: 16px;
+  padding: 13px 16px;
+  margin-bottom: 6px;
+  color: rgba(255, 255, 255, 0.88);
+  transition: background var(--glass-dur) ease, color var(--glass-dur) ease, transform var(--glass-dur) ease;
+}
+.mobile-menu-panel nav a:hover {
+  background: var(--glass-hover);
+  transform: translateX(3px);
+}
+.mobile-menu-panel nav a.active {
+  background: var(--glass-active);
+  color: var(--gold-light);
+  box-shadow: inset 0 0 0 1px rgba(228, 202, 145, 0.30);
+}
+.mobile-garage-links a, .mobile-search, .mobile-filter-button {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: background var(--glass-dur) ease, border-color var(--glass-dur) ease;
+}
+.mobile-garage-links a:hover, .mobile-search:hover { background: var(--glass-hover); }
+
+/* ---------- Search dialog & toasts (modals/popups) ---------- */
+.search-dialog, .app-toast, .compare-tray {
+  border-radius: var(--glass-radius);
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.search-dialog { background: var(--glass-bg-strong); }
+.compare-tray { border-radius: 20px; }
+.search-result-item { border-radius: 16px; }
+.app-toast { border-radius: 18px; }
+
+/* ---------- Cards ---------- */
+.car-card, .service-card, .article-card, .mission-card, .finance-guide-card,
+.testimonial-card, .journal-feature, .glass-card,
+.buy-panel, .sell-panel, .related-article, .testimonial-carousel {
+  border-radius: var(--glass-radius);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform var(--glass-dur) var(--glass-ease), border-color var(--glass-dur) ease,
+    box-shadow var(--glass-dur) ease, background var(--glass-dur) ease;
+}
+.car-card:hover, .service-card:hover, .article-card:hover, .mission-card:hover,
+.finance-guide-card:hover, .testimonial-card:hover, .journal-feature:hover,
+.glass-card:hover, .related-article:hover {
+  border-color: rgba(228, 202, 145, 0.45);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+.story-panel { border-radius: var(--glass-radius); border-color: var(--glass-border); }
+.article-lead-image { border-radius: var(--glass-radius); }
+.vehicle-main-image { border-radius: var(--glass-radius); }
+.status-chip, .gallery-status, .gallery-count {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* ---------- Tables ---------- */
+.comparison-table-wrap {
+  border-radius: var(--glass-radius);
+  border-color: var(--glass-border);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shadow);
+}
+.comparison-grid { background: transparent; }
+.emi-schedule-wrap, .schedule-wrap { border-radius: 0 0 var(--glass-radius) var(--glass-radius); }
+.emi-schedule tbody tr { transition: background var(--glass-dur) ease; }
+.emi-schedule tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+/* Bootstrap tables (Admin) become transparent over glass panels */
+.table-dark {
+  --bs-table-bg: transparent;
+  --bs-table-color: rgba(255, 255, 255, 0.88);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-hover-color: #fff;
+  --bs-table-border-color: rgba(255, 255, 255, 0.12);
+}
+.spec-table > div { border-radius: 12px; transition: background var(--glass-dur) ease; }
+.spec-table > div:hover { background: rgba(255, 255, 255, 0.04); }
+
+/* ---------- Buttons ---------- */
+.btn-gold, .btn-outline-light, .btn-glass, .btn-whatsapp { border-radius: 999px; }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  box-shadow: 0 10px 28px rgba(200, 164, 93, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-gold:hover { background: linear-gradient(135deg, #eed9a8, var(--gold-light)); }
+.btn-outline-light, .btn-glass, .btn-whatsapp {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--glass-text);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.btn-outline-light:hover, .btn-glass:hover {
+  background: var(--glass-hover);
+  border-color: rgba(228, 202, 145, 0.45);
+  color: var(--gold-light);
+}
+.btn-gold, .btn-outline-light, .btn-glass, .btn-whatsapp,
+.icon-btn, .header-icon, .round-arrow, .compare-card-btn {
+  transition: transform var(--glass-dur) var(--glass-ease), background var(--glass-dur) ease,
+    color var(--glass-dur) ease, border-color var(--glass-dur) ease, box-shadow var(--glass-dur) ease;
+}
+.btn-gold:hover, .btn-outline-light:hover, .btn-glass:hover { transform: translateY(-2px); }
+
+/* ---------- Inputs, selects, search fields ---------- */
+.dark-input, .form-control, .form-select {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 14px !important;
+  color: #fff !important;
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  transition: border-color var(--glass-dur) ease, box-shadow var(--glass-dur) ease, background var(--glass-dur) ease;
+}
+.form-control::placeholder, .dark-input::placeholder { color: rgba(255, 255, 255, 0.45); }
+.form-control:focus, .form-select:focus, .dark-input:focus {
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(228, 202, 145, 0.65) !important;
+  box-shadow: 0 0 0 4px rgba(200, 164, 93, 0.16) !important;
+  outline: 0;
+}
+.form-control option, .form-select option, .dark-input option,
+.catalogue-sort option, .hero-search select option, .compare-add option,
+.select-wrap option, .affordability-fields select option { background: #171717; color: #f2f2f2; }
+.form-label { color: rgba(255, 255, 255, 0.78); }
+.phone-input, .catalogue-search, .faq-tools > label, .newsletter-form input,
+.compare-add select, .select-wrap select {
+  border-radius: 16px;
+}
+.catalogue-search, .faq-tools > label {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+.catalogue-search:focus-within, .faq-tools > label:focus-within, .phone-input:focus-within {
+  border-color: rgba(228, 202, 145, 0.6);
+  box-shadow: 0 0 0 4px rgba(200, 164, 93, 0.14);
+}
+.newsletter-form input { background: rgba(255, 255, 255, 0.06); }
+.newsletter-form input:focus { border-color: rgba(228, 202, 145, 0.65); box-shadow: 0 0 0 4px rgba(200, 164, 93, 0.14); }
+input[type="search"], .global-search-form input { color: #fff; }
+input[type="range"] { accent-color: var(--gold); }
+
+/* Bootstrap helpers used on auth/admin pages: keep them legible on dark glass */
+.text-secondary { color: var(--glass-muted) !important; }
+.alert-danger {
+  background: rgba(190, 70, 70, 0.14);
+  border: 1px solid rgba(220, 120, 120, 0.40);
+  color: #f3bcbc;
+  border-radius: 14px;
+}
+.alert-warning {
+  background: rgba(200, 164, 93, 0.14);
+  border: 1px solid rgba(228, 202, 145, 0.40);
+  color: #eed9a8;
+  border-radius: 14px;
+}
+
+/* Keyboard focus visibility on the glass surfaces */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid rgba(228, 202, 145, 0.8);
+  outline-offset: 2px;
+}
+
+/* ---------- Footer: floating frosted panel ---------- */
+.site-footer {
+  margin: 8px 12px 12px;
+  border-radius: 28px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- Entrance motion (kept within 200–350ms) ---------- */
+.section-space { animation: section-in 0.35s var(--glass-ease) both; }
+
+/* ---------- Fallback: no backdrop-filter support ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel, .filter-panel, .emi-calculator, .enquiry-form-wrap,
+  .affordability-planner, .newsletter-shell, .compare-tools, .catalogue-search,
+  .catalogue-sort, .market-stats, .safety-panel, .empty-garage, .faq-contact-cta,
+  .article-note, .site-header, .mobile-menu-panel, .mobile-filter-panel,
+  .search-dialog, .app-toast, .compare-tray, .car-card, .service-card,
+  .article-card, .mission-card, .finance-guide-card, .testimonial-card,
+  .journal-feature, .glass-card, .buy-panel, .sell-panel, .related-article,
+  .testimonial-carousel, .comparison-table-wrap, .site-footer, .hero-feature-panel,
+  .hero-search {
+    background: rgba(20, 20, 23, 0.94);
+  }
+  .dark-input, .form-control, .form-select { background-color: rgba(24, 24, 27, 0.96) !important; }
+}
+
+/* ---------- Tablet / mobile: lighter blur, touch targets ---------- */
+@media (max-width: 991px) {
+  :root { --glass-blur: 18px; }
+}
+@media (max-width: 767px) {
+  :root { --glass-blur: 14px; --glass-radius: 20px; }
+  .site-header { top: 8px; left: 8px; right: 8px; height: 64px; border-radius: 18px; }
+  .site-header.scrolled { height: 58px; }
+  .inner-page { padding-top: 88px; }
+  .vehicle-anchor-nav { top: 78px; }
+  .mobile-menu-panel, .mobile-filter-panel {
+    top: 8px; right: 8px; bottom: 8px;
+    width: min(420px, calc(100% - 16px));
+    border-radius: 24px;
+  }
+  .site-footer { margin: 8px 8px 8px; border-radius: 24px; }
+  /* Touch-friendly targets */
+  .btn-gold, .btn-outline-light, .btn-glass, .btn-whatsapp,
+  .dark-input, .form-control, .form-select, .catalogue-search,
+  .compare-add select, .newsletter-form input { min-height: 48px; }
+  .header-icon, .icon-btn { min-width: 44px; min-height: 44px; }
+  .mobile-menu-panel nav a { min-height: 52px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold:hover, .btn-outline-light:hover, .btn-glass:hover,
+  .mobile-menu-panel nav a:hover { transform: none; }
+  .section-space { animation-duration: 0.01ms; }
+}

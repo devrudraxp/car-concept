@@ -1,0 +1,238 @@
+export const services = [
+  {
+    id: "buying",
+    title: "Car Buying Assistance",
+    eyebrow: "From brief to booking",
+    description: "Turn your budget, daily route and passenger needs into a focused shortlist before you visit a showroom.",
+    features: ["Needs-based vehicle shortlist", "Variant and powertrain comparison", "Ex-showroom versus on-road cost checklist"],
+    icon: "key",
+  },
+  {
+    id: "selling",
+    title: "Car Selling Assistance",
+    eyebrow: "Prepare with confidence",
+    description: "Organise your vehicle details and understand the inspection, documentation and ownership-transfer journey.",
+    features: ["Document readiness checklist", "Condition and service-history preparation", "Ownership-transfer guidance"],
+    icon: "repeat",
+  },
+  {
+    id: "consultation",
+    title: "Vehicle Consultation",
+    eyebrow: "A second opinion",
+    description: "Compare body styles, fuel options and features with a structured consultation built around how you actually drive.",
+    features: ["City and highway usage analysis", "Petrol, diesel, CNG, hybrid and EV guidance", "Seating and luggage requirement review"],
+    icon: "message",
+  },
+  {
+    id: "finance",
+    title: "Financing Information",
+    eyebrow: "Know the full repayment",
+    description: "Model a down payment, interest rate and tenure with transparent EMI, interest and total-payable calculations.",
+    features: ["Live EMI scenarios", "Down-payment comparisons", "Affordability planning by monthly budget"],
+    icon: "calculator",
+  },
+  {
+    id: "used-cars",
+    title: "Used Car Assistance",
+    eyebrow: "Inspect beyond the shine",
+    description: "Use a practical checklist for service records, accident history, tyre wear, electronics and registration documents.",
+    features: ["Pre-purchase inspection checklist", "RC and insurance verification prompts", "Test-drive observation guide"],
+    icon: "search",
+  },
+  {
+    id: "support",
+    title: "Customer Support",
+    eyebrow: "Human follow-through",
+    description: "Request a callback through the enquiry desk. Your request is stored securely in the project database for follow-up.",
+    features: ["Callback requests", "Vehicle-specific enquiries", "WhatsApp hand-off with your prepared message"],
+    icon: "headphones",
+  },
+];
+
+export const testimonials = [
+  {
+    name: "Aarav Mehta",
+    city: "Pune, Maharashtra",
+    car: "Mahindra XUV 3XO",
+    rating: 5,
+    quote: "I arrived convinced that I needed the largest SUV possible. The comparison made me focus on my daily commute instead, and the compact-SUV shortlist was far more sensible.",
+    initials: "AM",
+  },
+  {
+    name: "Nisha Iyer",
+    city: "Bengaluru, Karnataka",
+    car: "Toyota Innova Hycross",
+    rating: 5,
+    quote: "Being able to compare seating, boot usability and hybrid efficiency in one view made our family discussion much easier. The EMI scenarios also kept the upgrade realistic.",
+    initials: "NI",
+  },
+  {
+    name: "Rohan Bhatia",
+    city: "New Delhi, Delhi",
+    car: "Hyundai Creta Electric",
+    rating: 5,
+    quote: "The range filters helped, but the buying guide was the real difference. I finally understood why home-charging access mattered more than the biggest claimed range number.",
+    initials: "RB",
+  },
+  {
+    name: "Sanya Kapoor",
+    city: "Jaipur, Rajasthan",
+    car: "Honda City",
+    rating: 5,
+    quote: "The interface never pushed me toward a single answer. I saved three sedans, checked the specification differences and went into my test drives with clear questions.",
+    initials: "SK",
+  },
+  {
+    name: "Vikram Deshmukh",
+    city: "Nagpur, Maharashtra",
+    car: "Tata Nexon",
+    rating: 5,
+    quote: "Fuel and transmission filters narrowed dozens of options to four genuinely relevant cars. That saved an entire weekend of unfocused showroom visits.",
+    initials: "VD",
+  },
+  {
+    name: "Meera Nair",
+    city: "Kochi, Kerala",
+    car: "Maruti Suzuki Grand Vitara",
+    rating: 5,
+    quote: "The total-payable figure was more useful than an EMI banner. Seeing the interest change with tenure helped us choose a comfortable down payment.",
+    initials: "MN",
+  },
+];
+
+export const faqs = [
+  {
+    category: "Buying",
+    question: "Are the prices on CAR CONCEPT live dealer quotations?",
+    answer: "No. Prices are clearly marked illustrative ex-showroom estimates for comparison and planning. Variant, city, taxes, insurance, registration and dealer benefits change the final amount. Always verify the current figure with an authorised dealer before booking.",
+  },
+  {
+    category: "Buying",
+    question: "What is the difference between ex-showroom and on-road price?",
+    answer: "Ex-showroom generally covers the vehicle before registration-related charges. On-road pricing typically adds road tax, registration, insurance and optional charges. The exact composition varies by state, variant and dealer, so request an itemised quotation.",
+  },
+  {
+    category: "Buying",
+    question: "How should I choose between petrol, diesel, CNG, hybrid and electric?",
+    answer: "Start with monthly distance, highway usage, fuel or charging access, purchase budget and expected ownership period. EVs suit predictable charging routines; CNG can reduce running costs with a usable boot compromise; hybrids can reduce fuel use without plug-in charging. Test the actual variant before deciding.",
+  },
+  {
+    category: "Finance",
+    question: "How is the EMI calculated?",
+    answer: "The calculator uses the standard reducing-balance formula: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the financed amount, r is the monthly interest rate and n is the number of monthly instalments. A zero-interest scenario is handled as principal divided by tenure.",
+  },
+  {
+    category: "Finance",
+    question: "Does the EMI include insurance and registration?",
+    answer: "Only if you manually include those amounts in the vehicle-price input. The calculator models the principal you enter minus your down payment. Lender fees, insurance, registration and other charges are not automatically added.",
+  },
+  {
+    category: "Finance",
+    question: "Is an EMI result a loan approval?",
+    answer: "No. It is a planning estimate, not a sanction or lending offer. Interest rates, eligibility, processing fees and repayment terms must be confirmed directly with the lender.",
+  },
+  {
+    category: "Electric vehicles",
+    question: "Is claimed EV range the same as real-world range?",
+    answer: "Usually not. Claimed range is measured under a specified test cycle. Traffic, speed, terrain, temperature, payload and climate-control use affect real driving. Treat claimed figures as a comparison baseline and ask owners or dealers about conditions similar to yours.",
+  },
+  {
+    category: "Electric vehicles",
+    question: "What should I check before installing a home charger?",
+    answer: "Confirm parking permission, electrical load, wiring and earthing, charger compatibility, installation scope and warranty with the vehicle manufacturer and a qualified electrician. Apartment residents should also check housing-society approvals and metering arrangements.",
+  },
+  {
+    category: "Using CAR CONCEPT",
+    question: "Where are my wishlist and comparison saved?",
+    answer: "Your wishlist, comparison and recently viewed history sync with the PostgreSQL-backed CAR CONCEPT backend for your session or signed-in account, with browser localStorage providing instant fallback.",
+  },
+  {
+    category: "Using CAR CONCEPT",
+    question: "How many cars can I compare?",
+    answer: "You can compare up to three vehicles side by side. The comparison highlights numerical differences and lets you export the visible table as a CSV file or print it for your records.",
+  },
+  {
+    category: "Enquiries",
+    question: "What happens after I send an enquiry?",
+    answer: "The PHP API validates the request and stores it in the connected PostgreSQL enquiries table. Only after that write succeeds does the interface show a reference number. CAR CONCEPT does not claim that a dealer has booked a vehicle or approved financing.",
+  },
+  {
+    category: "Enquiries",
+    question: "Does WhatsApp send my enquiry automatically?",
+    answer: "No. WhatsApp opens with a prepared message for you to review and send. That hand-off is separate from the website enquiry form and does not by itself create a database enquiry.",
+  },
+];
+
+export const articles = [
+  {
+    slug: "ev-range-india-buying-checklist",
+    category: "Electric mobility",
+    title: "EV range in India: five checks beyond the brochure number",
+    excerpt: "A practical way to assess home charging, highway buffers and battery options before choosing an electric car.",
+    readTime: "6 min read",
+    image: "https://images.pexels.com/photos/3846205/pexels-photo-3846205.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600",
+    intro: "A large claimed range is useful, but it is only one part of EV ownership. The better question is whether the car fits your repeatable weekly routine with a comfortable buffer.",
+    sections: [
+      { heading: "Map the week you actually drive", body: "List commuting, school runs, errands and regular intercity trips separately. Add a buffer for detours and seasonal climate-control use. If a smaller battery covers most weeks and your charging routine is dependable, paying for unused capacity may not be necessary." },
+      { heading: "Solve charging before maximising range", body: "A reliable overnight charging point can matter more than another 100 kilometres of claimed range. Verify electrical capacity, parking permission, installation responsibilities and public chargers along the routes you use most." },
+      { heading: "Compare test cycles and usable battery figures", body: "Check whether a range claim uses the same test cycle as competing vehicles, and distinguish gross from usable battery capacity where published. Do not treat different test results as directly interchangeable." },
+      { heading: "Plan the highway buffer", body: "Higher speeds, elevation, payload and weather can change consumption. Identify a backup charger before your destination and avoid planning a trip around arriving with almost no charge." },
+      { heading: "Read warranty conditions carefully", body: "Look beyond the headline years or kilometres. Confirm battery degradation terms, transferability, exclusions and service requirements in the manufacturer's official warranty document." },
+    ],
+  },
+  {
+    slug: "on-road-price-breakup-india",
+    category: "Buying guide",
+    title: "How to read an on-road car price breakup in India",
+    excerpt: "Separate essential charges from optional add-ons and compare dealer quotations line by line.",
+    readTime: "5 min read",
+    image: "https://images.pexels.com/photos/17217468/pexels-photo-17217468.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600",
+    intro: "Two quotations for the same model can differ for legitimate reasons. An itemised breakup lets you see what changed instead of comparing only the final figure.",
+    sections: [
+      { heading: "Start with the exact variant", body: "Confirm model year, fuel, transmission, colour and variant code. A small feature difference can change ex-showroom price, insurance and tax, so model names alone are not enough." },
+      { heading: "Identify registration and tax", body: "Road tax and registration rules vary by state and can depend on vehicle price and fuel type. Ask for the applicable calculation and any temporary-registration or hypothecation charges separately." },
+      { heading: "Compare like-for-like insurance", body: "Check insured declared value, own-damage coverage, third-party term, add-ons and deductibles. A cheaper premium is not automatically better if coverage is materially different." },
+      { heading: "Question every optional charge", body: "Accessories, extended warranty, service packages, handling and paint protection should be individually described. Ask which items are optional and request a revised quotation without products you do not want." },
+      { heading: "Record the validity and delivery terms", body: "Note quotation validity, booking amount, refund conditions and estimated delivery in writing. Avoid treating an indicative waiting period as a guaranteed delivery date." },
+    ],
+  },
+  {
+    slug: "automatic-transmissions-explained",
+    category: "Powertrain guide",
+    title: "AMT, CVT, torque converter or DCT: which automatic suits you?",
+    excerpt: "Understand the driving character and ownership trade-offs behind the automatic labels on Indian cars.",
+    readTime: "7 min read",
+    image: "https://images.pexels.com/photos/13061032/pexels-photo-13061032.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600",
+    intro: "Automatic is a convenience category, not one technology. Each design has a distinct feel in traffic, on hills and during quick overtakes.",
+    sections: [
+      { heading: "AMT: accessible automation", body: "An automated manual can offer a lower purchase price and familiar mechanical efficiency. Gear changes may be more perceptible, especially during brisk acceleration. Smooth throttle inputs and the manual mode can help." },
+      { heading: "CVT or IVT: smooth urban progress", body: "A continuously variable transmission can feel seamless in steady city driving. Under hard acceleration, engine speed may rise and hold. Test whether that character suits your expectations." },
+      { heading: "Torque converter: relaxed and versatile", body: "This established automatic design often delivers smooth low-speed behaviour and confident highway response. Calibration, gear count and engine pairing matter, so compare the complete vehicle rather than the label alone." },
+      { heading: "DCT or DSG: quick shifts", body: "Dual-clutch systems can provide rapid, direct shifts and strong performance. Low-speed behaviour varies by design and calibration. Understand service requirements and use the manufacturer's guidance in prolonged crawling traffic." },
+      { heading: "Test the same situation in every car", body: "Try a slow ramp, stop-go traffic, a U-turn and a highway-speed overtake where safe. The right transmission is the one whose real behaviour matches your routine, not the one with the most impressive acronym." },
+    ],
+  },
+  {
+    slug: "used-car-inspection-checklist",
+    category: "Ownership",
+    title: "A used-car inspection checklist you can take to the viewing",
+    excerpt: "A methodical walkaround, document review and test drive before you commit to a pre-owned vehicle.",
+    readTime: "8 min read",
+    image: "https://images.pexels.com/photos/4756885/pexels-photo-4756885.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600",
+    intro: "A clean cabin does not prove mechanical health, and a low odometer does not replace documentation. Use the same sequence for every car so excitement does not skip a critical check.",
+    sections: [
+      { heading: "Verify identity and paperwork", body: "Match registration, chassis and engine details across the vehicle and documents. Check owner count, registration validity, insurance, road tax, loan hypothecation and pollution certification as applicable." },
+      { heading: "Inspect in daylight", body: "Look for inconsistent panel gaps, paint shade changes, overspray, corrosion and uneven tyre wear. Examine glass markings and lights. These observations are prompts for a professional inspection, not proof of accident history by themselves." },
+      { heading: "Read the service history", body: "Check chronological invoices, mileage progression, recurring repairs and major component replacements. Contact the relevant workshop where possible rather than relying only on a verbal summary." },
+      { heading: "Test from a cold start", body: "With the seller's permission, start the car cold and listen for abnormal sounds. Check warning lamps, air conditioning, electronics, steering, braking and gear engagement without distracting from safe driving." },
+      { heading: "Use an independent professional", body: "A qualified inspection can include diagnostic scanning, underbody examination and a more informed repair estimate. Complete ownership transfer and any loan closure through documented processes before considering the purchase finished." },
+    ],
+  },
+];
+
+export const whyChoose = [
+  { title: "India-first intelligence", text: "Body styles, fuels, seating and INR price ranges relevant to Indian car buyers—not a repackaged global catalogue." },
+  { title: "Decisions, not pressure", text: "Transparent comparison tools and illustrative pricing labels keep research separate from dealer quotations and loan approvals." },
+  { title: "Your garage persists", text: "Wishlist, comparison and recently viewed vehicles persist across your PostgreSQL session and browser." },
+  { title: "Real enquiry receipts", text: "A success message appears only after the PHP + PostgreSQL backend records your request, complete with a traceable enquiry reference." },
+];
