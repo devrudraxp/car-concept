@@ -1,0 +1,50 @@
+# Render Blueprint — CAR CONCEPT PHP backend (Docker, since Render has no
+# native PHP runtime). Apply from the Render dashboard: New + → Blueprint,
+# or create the web service manually with Root Directory = backend.
+services:
+  - type: web
+    name: car-concept-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      # Set after first deploy to this service's public URL, e.g.
+      # https://car-concept-backend.onrender.com
+      - key: APP_URL
+        sync: false
+      # Your deployed frontend origin(s), comma-separated, no trailing slash
+      - key: FRONTEND_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # LismoCloud PostgreSQL (or any external PostgreSQL)
+      # Format: postgresql://USER:PASSWORD@HOST:PORT/DBNAME
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: APP_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      # Cross-site frontend (e.g. Vercel/Netlify) needs SameSite=None + Secure
+      - key: SESSION_SAMESITE
+        value: None
+      # Admin seeded from these on first seed (see RUN_SEED note in README)
+      - key: ADMIN_EMAIL
+        value: admin@carconcept.in
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Tracked migrations run on every boot (already-applied ones are skipped)
+      - key: RUN_MIGRATIONS
+        value: "true"
+      # Keep false: seeding upserts overwrite admin-edited cars on redeploy.
+      # Flip to true only for the very first deploy, then set back to false.
+      - key: RUN_SEED
+        value: "false"
