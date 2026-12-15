@@ -157,7 +157,7 @@ on state-changing requests.
 
 ### Frontend + database
 
-- **Frontend:** Vercel or Netlify — build `npm run build`, SPA rewrite to `index.html` (see `vercel.json`). Set `VITE_API_URL=https://car-concept-backend.onrender.com/api` (your Render service URL) and rebuild.
+- **Frontend:** Vercel or Netlify — build `npm run build`, SPA rewrite to `index.html` (see `vercel.json`). `vercel.json` also proxies `/api/*` and `/uploads/*` to the Render backend before the SPA rewrite — replace `car-concept-backend.onrender.com` there with your actual service URL if it differs. Alternatively set `VITE_API_URL=https://car-concept-backend.onrender.com/api` (your Render service URL) and rebuild. Without one of these, `POST /api/auth/login` hits Vercel's static hosting and fails with **405 Method Not Allowed**.
 - **Database:** LismoCloud PostgreSQL via `DATABASE_URL` (+ `DB_SSLMODE=require`, `COOKIE_SECURE=true`, strong `APP_SECRET` in production).
 
 ## Verification status

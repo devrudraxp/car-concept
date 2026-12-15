@@ -1,9 +1,11 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, GitCompareArrows, Heart, LogOut, Menu, Search, Shield, User, X } from "lucide-react";
+import { ArrowRight, GitCompareArrows, Heart, LogOut, Menu, Moon, Search, Shield, Sun, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import { formatLakh, fullName } from "@/utils/formatters";
+import { afterNextPaint, isModifiedClick, scrollToId, scrollToTopSmooth } from "@/utils/scrollNavigation";
 import { BrandMark } from "./BrandMark";
 import { useGarage } from "./GarageProvider";
 
@@ -27,6 +29,7 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [query, setQuery] = useState("");
+  const { theme, toggle } = useTheme();
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -80,6 +83,29 @@ export function Header() {
   const isActive = (href) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href) || (href === "/products" && pathname.startsWith("/cars"));
 
+  // Every header destination must fire on every click — including when its
+  // route is already active (a plain <Link> to the current route is a no-op
+  // and pathname-keyed effects never re-run). Cross-page clicks keep native
+  // Router navigation (ScrollToTop lands the destination); same-page clicks
+  // are intercepted and scroll: to the hash section when the href has one,
+  // otherwise smoothly back to the top. The mobile drawer always closes;
+  // its scroll is deferred a paint because an open drawer locks body scroll.
+  function handleNavClick(event, href) {
+    setMenuOpen(false);
+    if (isModifiedClick(event)) return;
+    const [rawPath, rawHash] = href.split("#");
+    const targetPath = rawPath || "/";
+    if (pathname !== targetPath) return;
+    event.preventDefault();
+    afterNextPaint(() => {
+      if (rawHash && scrollToId(rawHash)) {
+        window.history.replaceState(null, "", `#${rawHash}`);
+      } else {
+        scrollToTopSmooth();
+      }
+    });
+  }
+
   async function handleLogout() {
     await logout();
     notify("Signed out successfully.", "info");
@@ -95,7 +121,7 @@ export function Header() {
           <BrandMark />
           <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.map(([label, href]) => (
-              <Link key={href} to={href} className={isActive(href) ? "active" : ""}>
+              <Link key={href} to={href} className={isActive(href) ? "active" : ""} onClick={(event) => handleNavClick(event, href)}>
                 {label}
                 {isActive(href) && <motion.span layoutId="nav-active" className="nav-active-dot" />}
               </Link>
@@ -106,7 +132,10 @@ export function Header() {
               <Search size={19} />
               <span className="key-hint">/</span>
             </button>
-            <Link to="/wishlist" className="header-icon desktop-action" aria-label={`Wishlist with ${wishlist.length} cars`}>
+            <button className="header-icon" onClick={toggle} aria-label={theme === "light" ? "Switch to night mode" : "Switch to day mode"} title={theme === "light" ? "Night mode" : "Day mode"}>
+              {theme === "light" ? <Moon size={19} /> : <Sun size={19} />}
+            </button>
+            <Link to="/wishlist" className="header-icon desktop-action" aria-label={`Wishlist with ${wishlist.length} cars`} onClick={(event) => handleNavClick(event, "/wishlist")}>
               <Heart size={19} />
               {wishlist.length > 0 && (
                 <motion.span key={wishlist.length} initial={{ scale: 0.5 }} animate={{ scale: 1 }} className="action-count">
@@ -114,7 +143,7 @@ export function Header() {
                 </motion.span>
               )}
             </Link>
-            <Link to="/compare" className="header-icon desktop-action" aria-label={`Compare ${compare.length} selected cars`}>
+            <Link to="/compare" className="header-icon desktop-action" aria-label={`Compare ${compare.length} selected cars`} onClick={(event) => handleNavClick(event, "/compare")}>
               <GitCompareArrows size={19} />
               {compare.length > 0 && (
                 <motion.span key={compare.length} initial={{ scale: 0.5 }} animate={{ scale: 1 }} className="action-count">
@@ -123,7 +152,7 @@ export function Header() {
               )}
             </Link>
             {isAdmin && (
-              <Link to="/admin" className="header-icon desktop-action" aria-label="Admin dashboard" title="Admin Dashboard">
+              <Link to="/admin" className="header-icon desktop-action" aria-label="Admin dashboard" title="Admin Dashboard" onClick={(event) => handleNavClick(event, "/admin")}>
                 <Shield size={18} />
               </Link>
             )}
@@ -137,11 +166,11 @@ export function Header() {
                 <LogOut size={18} />
               </button>
             ) : (
-              <Link to="/login" className="header-icon desktop-action" aria-label="Sign in" title="Sign in">
+              <Link to="/login" className="header-icon desktop-action" aria-label="Sign in" title="Sign in" onClick={(event) => handleNavClick(event, "/login")}>
                 <User size={18} />
               </Link>
             )}
-            <Link to="/products" className="btn-gold header-cta">
+            <Link to="/products" className="btn-gold header-cta" onClick={(event) => handleNavClick(event, "/products")}>
               Explore cars <ArrowRight size={16} />
             </Link>
             <button
@@ -167,7 +196,7 @@ export function Header() {
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
             >
               <div className="mobile-menu-head">
-                <BrandMark />
+                <BrandMark onNavigate={() => setMenuOpen(false)} />
                 <button className="header-icon" onClick={() => setMenuOpen(false)} aria-label="Close navigation">
                   <X />
                 </button>
@@ -180,7 +209,7 @@ export function Header() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: reduceMotion ? 0 : index * 0.045 }}
                   >
-                    <Link to={href} className={isActive(href) ? "active" : ""}>
+                    <Link to={href} className={isActive(href) ? "active" : ""} onClick={(event) => handleNavClick(event, href)}>
                       <span>0{index + 1}</span>
                       {label}
                       <ArrowRight size={18} />
@@ -189,16 +218,16 @@ export function Header() {
                 ))}
               </nav>
               <div className="mobile-garage-links">
-                <Link to="/wishlist">
+                <Link to="/wishlist" onClick={(event) => handleNavClick(event, "/wishlist")}>
                   <Heart size={18} /> Wishlist <span>{wishlist.length}</span>
                 </Link>
-                <Link to="/compare">
+                <Link to="/compare" onClick={(event) => handleNavClick(event, "/compare")}>
                   <GitCompareArrows size={18} /> Compare <span>{compare.length}</span>
                 </Link>
               </div>
               <div className="mobile-garage-links">
                 {isAdmin && (
-                  <Link to="/admin">
+                  <Link to="/admin" onClick={(event) => handleNavClick(event, "/admin")}>
                     <Shield size={18} /> Admin <span>Panel</span>
                   </Link>
                 )}
@@ -207,7 +236,7 @@ export function Header() {
                     <LogOut size={18} /> Sign out ({user?.name?.split(" ")[0]})
                   </button>
                 ) : (
-                  <Link to="/login">
+                  <Link to="/login" onClick={(event) => handleNavClick(event, "/login")}>
                     <User size={18} /> Sign in
                   </Link>
                 )}
@@ -256,8 +285,10 @@ export function Header() {
               <form
                 onSubmit={(event) => {
                   event.preventDefault();
+                  const wasOnProducts = pathname === "/products";
                   navigate(`/products?q=${encodeURIComponent(query.trim())}`);
                   setSearchOpen(false);
+                  if (wasOnProducts) afterNextPaint(() => scrollToTopSmooth());
                 }}
                 className="global-search-form"
               >

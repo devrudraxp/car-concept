@@ -30,7 +30,19 @@ export default function CarDetailPage() {
   }, [slug]);
 
   const localCar = getCar(slug, cars);
-  const car = apiCar || localCar;
+  // API scalars win, but the curated verified gallery (front photo first,
+  // no engine shots) from the catalogue always wins for imagery.
+  const car = apiCar
+    ? {
+        ...apiCar,
+        image: localCar?.image ?? apiCar.image,
+        gallery: localCar?.gallery ?? apiCar.gallery,
+        galleryLabels: localCar?.galleryLabels ?? apiCar.galleryLabels,
+        galleryCredits: localCar?.galleryCredits ?? apiCar.galleryCredits,
+        imageCredit: localCar?.imageCredit ?? apiCar.imageCredit,
+        color: localCar?.color ?? apiCar.color,
+      }
+    : localCar;
 
   useEffect(() => {
     if (car?.slug) addRecentlyViewed(car.slug);

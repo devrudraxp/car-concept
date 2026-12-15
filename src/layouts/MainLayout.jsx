@@ -5,12 +5,23 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { RouteTransition } from "@/components/RouteTransition";
+import { scrollToHashWhenMounted } from "@/utils/scrollNavigation";
 
+/**
+ * Landing behaviour after routing:
+ * - Hash in URL (e.g. /#featured, /services#finance): smooth-scroll to that
+ *   section once it mounts (header offset via <html> scroll-padding-top).
+ * - No hash: instant scroll to the top of the new page.
+ * Same-route repeat clicks are handled in Header (pathname/hash unchanged,
+ * so this effect intentionally does not refire for them).
+ */
 export function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, [pathname]);
+    if (hash) return scrollToHashWhenMounted(hash);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    return undefined;
+  }, [pathname, hash]);
   return null;
 }
 

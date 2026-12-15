@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "@/context/AuthContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { GarageProvider } from "@/components/GarageProvider";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import MainLayout, { ScrollToTop } from "@/layouts/MainLayout";
@@ -25,9 +26,10 @@ import NotFoundPage from "@/pages/NotFoundPage";
 export default function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <GarageProvider>
-          <ScrollToTop />
+      <ThemeProvider>
+        <AuthProvider>
+          <GarageProvider>
+            <ScrollToTop />
           <Routes>
             <Route element={<MainLayout />}>
               <Route path="/" element={<HomePage />} />
@@ -59,6 +61,7 @@ export default function App() {
           </Routes>
         </GarageProvider>
       </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

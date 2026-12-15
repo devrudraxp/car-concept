@@ -2,11 +2,7 @@
 
 declare(strict_types=1);
 
-function pexelsImg(int $id): string
-{
-    return "https://images.pexels.com/photos/{$id}/pexels-photo-{$id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1600";
-}
-
+// Vehicle photos: real model photos via Wikimedia Commons (1280px thumbs).
 return [
     'categories' => [
         ['name' => 'Hatchback', 'slug' => 'hatchback', 'description' => 'Nimble urban hatchbacks engineered for Indian city streets and daily efficiency.'],
@@ -34,7 +30,7 @@ return [
         [
             'slug' => 'maruti-suzuki-swift', 'brand' => 'Maruti Suzuki', 'model' => 'Swift', 'bodyType' => 'Hatchback', 'fuel' => 'Petrol',
             'transmission' => '5-speed MT / AMT', 'seats' => 5, 'price' => 649000, 'year' => 2025, 'status' => 'Available', 'popularity' => 98,
-            'image' => pexelsImg(18316714), 'gallery' => [pexelsImg(18316714)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg/1280px-Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg/1280px-Suzuki_Swift_%282024%29_hybrid_DSC_6076.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Suzuki_Swift_HYBRID_MX_5MT_2023_JAPAN_Interior.jpg/1280px-Suzuki_Swift_HYBRID_MX_5MT_2023_JAPAN_Interior.jpg'],
             'engine' => '1.2L 3-cylinder petrol', 'power' => '80.5 bhp', 'torque' => '111.7 Nm', 'mileage' => 'Up to 24.8 km/l (claimed)', 'efficiencyValue' => 24.8,
             'dimensions' => '3860 × 1735 × 1520 mm', 'bootSpace' => '265 L',
             'safety' => ['6 airbags', 'Electronic stability control', 'Hill hold assist'],
@@ -45,7 +41,7 @@ return [
         [
             'slug' => 'maruti-suzuki-baleno', 'brand' => 'Maruti Suzuki', 'model' => 'Baleno', 'bodyType' => 'Hatchback', 'fuel' => 'Petrol',
             'transmission' => '5-speed MT / AMT', 'seats' => 5, 'price' => 670000, 'year' => 2025, 'status' => 'Available', 'popularity' => 93,
-            'image' => pexelsImg(28332900), 'gallery' => [pexelsImg(28332900)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/1280px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg/1280px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_front_view.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_interior.jpg/1280px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_interior.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_rear_view.jpg/1280px-2022_Maruti_Suzuki_Baleno_Alpha_%28India%29_rear_view.jpg'],
             'engine' => '1.2L DualJet petrol', 'power' => '88.5 bhp', 'torque' => '113 Nm', 'mileage' => 'Up to 22.9 km/l (claimed)', 'efficiencyValue' => 22.9,
             'dimensions' => '3990 × 1745 × 1500 mm', 'bootSpace' => '318 L',
             'safety' => ['Up to 6 airbags', 'ESP with hill hold', 'Rear parking camera'],
@@ -56,7 +52,7 @@ return [
         [
             'slug' => 'tata-altroz', 'brand' => 'Tata Motors', 'model' => 'Altroz', 'bodyType' => 'Hatchback', 'fuel' => 'Diesel',
             'transmission' => '5-speed MT / DCA (fuel dependent)', 'seats' => 5, 'price' => 689000, 'year' => 2025, 'status' => 'Available', 'popularity' => 87,
-            'image' => pexelsImg(39581794), 'gallery' => [pexelsImg(39581794)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Tata_Altroz_front_20230617.jpg/1280px-Tata_Altroz_front_20230617.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Tata_Altroz_front_20230617.jpg/1280px-Tata_Altroz_front_20230617.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Tata_Altroz_rear_20230617.jpg/1280px-Tata_Altroz_rear_20230617.jpg'],
             'engine' => '1.2L petrol / 1.5L diesel', 'power' => 'Up to 88.8 bhp', 'torque' => 'Up to 200 Nm', 'mileage' => 'Up to 23.6 km/l (claimed)', 'efficiencyValue' => 23.6,
             'dimensions' => '3990 × 1755 × 1523 mm', 'bootSpace' => '345 L',
             'safety' => ['6 airbags standard', 'Electronic stability program', 'ISOFIX mounts'],
@@ -67,7 +63,7 @@ return [
         [
             'slug' => 'hyundai-i20', 'brand' => 'Hyundai', 'model' => 'i20', 'bodyType' => 'Hatchback', 'fuel' => 'Petrol',
             'transmission' => '5-speed MT / IVT', 'seats' => 5, 'price' => 704000, 'year' => 2025, 'status' => 'Available', 'popularity' => 85,
-            'image' => pexelsImg(17078606), 'gallery' => [pexelsImg(17078606)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Hyundai_i20_%28III%2C_Facelift%29_%E2%80%93_f_11102025.jpg/1280px-Hyundai_i20_%28III%2C_Facelift%29_%E2%80%93_f_11102025.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Hyundai_i20_%28III%2C_Facelift%29_%E2%80%93_f_11102025.jpg/1280px-Hyundai_i20_%28III%2C_Facelift%29_%E2%80%93_f_11102025.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/2020_Hyundai_i20_1.5_Asta_%28O%29_Diesel_%28India%29_interior.png/1280px-2020_Hyundai_i20_1.5_Asta_%28O%29_Diesel_%28India%29_interior.png'],
             'engine' => '1.2L Kappa petrol', 'power' => 'Up to 87 bhp', 'torque' => '114.7 Nm', 'mileage' => 'Up to 20.4 km/l (claimed)', 'efficiencyValue' => 20.4,
             'dimensions' => '3995 × 1775 × 1505 mm', 'bootSpace' => '311 L',
             'safety' => ['6 airbags standard', 'Vehicle stability management', 'Hill-start assist'],
@@ -78,7 +74,7 @@ return [
         [
             'slug' => 'tata-tiago', 'brand' => 'Tata Motors', 'model' => 'Tiago', 'bodyType' => 'Hatchback', 'fuel' => 'CNG',
             'transmission' => '5-speed MT / AMT', 'seats' => 5, 'price' => 500000, 'year' => 2025, 'status' => 'Available', 'popularity' => 82,
-            'image' => pexelsImg(17720659), 'gallery' => [pexelsImg(17720659)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/2022_Tata_Tiago_XZA%2B_front_20230512.jpg/1280px-2022_Tata_Tiago_XZA%2B_front_20230512.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/2022_Tata_Tiago_XZA%2B_front_20230512.jpg/1280px-2022_Tata_Tiago_XZA%2B_front_20230512.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/2022_Tata_Tiago_XZA%2B_rear_20230512.jpg/1280px-2022_Tata_Tiago_XZA%2B_rear_20230512.jpg'],
             'engine' => '1.2L Revotron petrol / CNG', 'power' => 'Up to 84.8 bhp', 'torque' => '113 Nm (petrol)', 'mileage' => 'Up to 26.5 km/kg (claimed)', 'efficiencyValue' => 26.5,
             'dimensions' => '3765 × 1677 × 1535 mm', 'bootSpace' => '242 L',
             'safety' => ['Dual front airbags', 'Corner stability control', 'Rear parking sensors'],
@@ -89,7 +85,7 @@ return [
         [
             'slug' => 'maruti-suzuki-dzire', 'brand' => 'Maruti Suzuki', 'model' => 'Dzire', 'bodyType' => 'Sedan', 'fuel' => 'Petrol',
             'transmission' => '5-speed MT / AMT', 'seats' => 5, 'price' => 679000, 'year' => 2025, 'status' => 'Available', 'popularity' => 91,
-            'image' => pexelsImg(37718607), 'gallery' => [pexelsImg(37718607)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Suzuki_Dzire_2024_ZXI%2B.jpg/1280px-Suzuki_Dzire_2024_ZXI%2B.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Suzuki_Dzire_2024_ZXI%2B.jpg/1280px-Suzuki_Dzire_2024_ZXI%2B.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/MIAS_2025_-_All-new_Suzuki_Dzire_Hybrid_05.jpg/1280px-MIAS_2025_-_All-new_Suzuki_Dzire_Hybrid_05.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Maruti_Suzuki_Dzire_VXi_VVT_Engine_-_Subcompact_Car_-_Kolkata_20180118133703.jpg/1280px-Maruti_Suzuki_Dzire_VXi_VVT_Engine_-_Subcompact_Car_-_Kolkata_20180118133703.jpg'],
             'engine' => '1.2L 3-cylinder petrol', 'power' => '80.5 bhp', 'torque' => '111.7 Nm', 'mileage' => 'Up to 25.7 km/l (claimed)', 'efficiencyValue' => 25.7,
             'dimensions' => '3995 × 1735 × 1525 mm', 'bootSpace' => '382 L',
             'safety' => ['6 airbags', 'Electronic stability program', '360-degree camera on select trims'],
@@ -100,7 +96,7 @@ return [
         [
             'slug' => 'honda-city', 'brand' => 'Honda', 'model' => 'City', 'bodyType' => 'Sedan', 'fuel' => 'Petrol',
             'transmission' => '6-speed MT / CVT', 'seats' => 5, 'price' => 1200000, 'year' => 2025, 'status' => 'Available', 'popularity' => 89,
-            'image' => pexelsImg(16350068), 'gallery' => [pexelsImg(16350068), pexelsImg(14120866)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Honda_City_1.5_i-VTEC_V_%28VIII%2C_Facelift%29_%E2%80%93_f_22032025.jpg/1280px-Honda_City_1.5_i-VTEC_V_%28VIII%2C_Facelift%29_%E2%80%93_f_22032025.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Honda_City_1.5_i-VTEC_V_%28VIII%2C_Facelift%29_%E2%80%93_f_22032025.jpg/1280px-Honda_City_1.5_i-VTEC_V_%28VIII%2C_Facelift%29_%E2%80%93_f_22032025.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/2020_Honda_City_V_interior_%28Malaysia%29_02.png/1280px-2020_Honda_City_V_interior_%28Malaysia%29_02.png', 'https://upload.wikimedia.org/wikipedia/commons/0/0f/2020_Honda_City_e_HEV_RS_rear_view_%28Malaysia%29_01.png'],
             'engine' => '1.5L i-VTEC petrol', 'power' => '119.4 bhp', 'torque' => '145 Nm', 'mileage' => 'Up to 18.4 km/l (claimed)', 'efficiencyValue' => 18.4,
             'dimensions' => '4583 × 1748 × 1489 mm', 'bootSpace' => '506 L',
             'safety' => ['6 airbags', 'Honda Sensing on select trims', 'LaneWatch camera'],
@@ -111,7 +107,7 @@ return [
         [
             'slug' => 'hyundai-verna', 'brand' => 'Hyundai', 'model' => 'Verna', 'bodyType' => 'Sedan', 'fuel' => 'Petrol',
             'transmission' => '6-speed MT / IVT / 7-speed DCT', 'seats' => 5, 'price' => 1107000, 'year' => 2025, 'status' => 'Available', 'popularity' => 88,
-            'image' => pexelsImg(35888625), 'gallery' => [pexelsImg(35888625), pexelsImg(20573258)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hyundai_Accent_1.5_MPI_Smart%2B_%28VI%29_%E2%80%93_f_08032025.jpg/1280px-Hyundai_Accent_1.5_MPI_Smart%2B_%28VI%29_%E2%80%93_f_08032025.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Hyundai_Accent_1.5_MPI_Smart%2B_%28VI%29_%E2%80%93_f_08032025.jpg/1280px-Hyundai_Accent_1.5_MPI_Smart%2B_%28VI%29_%E2%80%93_f_08032025.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/2020_Hyundai_Verna_SX%28O%29_1.5_Diesel_interior_%28India%29.png/1280px-2020_Hyundai_Verna_SX%28O%29_1.5_Diesel_interior_%28India%29.png'],
             'engine' => '1.5L MPi / 1.5L turbo GDi', 'power' => 'Up to 157.6 bhp', 'torque' => 'Up to 253 Nm', 'mileage' => 'Up to 20.6 km/l (claimed)', 'efficiencyValue' => 20.6,
             'dimensions' => '4535 × 1765 × 1475 mm', 'bootSpace' => '528 L',
             'safety' => ['6 airbags standard', 'Hyundai SmartSense ADAS', 'Electronic stability control'],
@@ -122,7 +118,7 @@ return [
         [
             'slug' => 'volkswagen-virtus', 'brand' => 'Volkswagen', 'model' => 'Virtus', 'bodyType' => 'Sedan', 'fuel' => 'Petrol',
             'transmission' => '6-speed MT / AT / 7-speed DSG', 'seats' => 5, 'price' => 1156000, 'year' => 2025, 'status' => 'Available', 'popularity' => 84,
-            'image' => pexelsImg(17217468), 'gallery' => [pexelsImg(17217468), pexelsImg(36416779)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/2022_Volkswagen_Virtus_1.5_GT_%28India%29_front_view_02.png/1280px-2022_Volkswagen_Virtus_1.5_GT_%28India%29_front_view_02.png.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/2022_Volkswagen_Virtus_1.5_GT_%28India%29_front_view_02.png/1280px-2022_Volkswagen_Virtus_1.5_GT_%28India%29_front_view_02.png.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/2022_Volkswagen_Virtus_1.5_GT_%28India%29_interior.png/1280px-2022_Volkswagen_Virtus_1.5_GT_%28India%29_interior.png', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/2022_Volkswagen_Virtus_1.5_GT_%28India%29_rear_view.png/1280px-2022_Volkswagen_Virtus_1.5_GT_%28India%29_rear_view.png'],
             'engine' => '1.0L TSI / 1.5L TSI', 'power' => 'Up to 148 bhp', 'torque' => 'Up to 250 Nm', 'mileage' => 'Up to 20.8 km/l (claimed)', 'efficiencyValue' => 20.8,
             'dimensions' => '4561 × 1752 × 1507 mm', 'bootSpace' => '521 L',
             'safety' => ['Up to 6 airbags', 'Electronic stability control', 'Multi-collision brakes'],
@@ -133,7 +129,7 @@ return [
         [
             'slug' => 'skoda-slavia', 'brand' => 'Skoda', 'model' => 'Slavia', 'bodyType' => 'Sedan', 'fuel' => 'Petrol',
             'transmission' => '6-speed MT / AT / 7-speed DSG', 'seats' => 5, 'price' => 1034000, 'year' => 2025, 'status' => 'Available', 'popularity' => 81,
-            'image' => pexelsImg(15194845), 'gallery' => [pexelsImg(15194845)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/2021_%C5%A0koda_Slavia_1.5_TSI_Style_%28India%29_front_view.png/1280px-2021_%C5%A0koda_Slavia_1.5_TSI_Style_%28India%29_front_view.png.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/2021_%C5%A0koda_Slavia_1.5_TSI_Style_%28India%29_front_view.png/1280px-2021_%C5%A0koda_Slavia_1.5_TSI_Style_%28India%29_front_view.png.jpg'],
             'engine' => '1.0L TSI / 1.5L TSI', 'power' => 'Up to 148 bhp', 'torque' => 'Up to 250 Nm', 'mileage' => 'Up to 20.3 km/l (claimed)', 'efficiencyValue' => 20.3,
             'dimensions' => '4541 × 1752 × 1507 mm', 'bootSpace' => '521 L',
             'safety' => ['Up to 6 airbags', 'Electronic stability control', 'Tyre pressure monitoring'],
@@ -144,7 +140,7 @@ return [
         [
             'slug' => 'tata-nexon', 'brand' => 'Tata Motors', 'model' => 'Nexon', 'bodyType' => 'SUV', 'fuel' => 'Petrol',
             'transmission' => '6-speed MT / AMT / 7-speed DCA', 'seats' => 5, 'price' => 800000, 'year' => 2025, 'status' => 'Available', 'popularity' => 97,
-            'image' => pexelsImg(13767773), 'gallery' => [pexelsImg(13767773)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/1280px-2023_Tata_Nexon_XZA%2B_front_view.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/2023_Tata_Nexon_XZA%2B_front_view.jpg/1280px-2023_Tata_Nexon_XZA%2B_front_view.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/2023_Tata_Nexon_XZA%2B_rear_view.jpg/1280px-2023_Tata_Nexon_XZA%2B_rear_view.jpg'],
             'engine' => '1.2L turbo petrol / 1.5L diesel / CNG', 'power' => 'Up to 118.3 bhp', 'torque' => 'Up to 260 Nm', 'mileage' => 'Up to 24.1 km/l (claimed)', 'efficiencyValue' => 24.1,
             'dimensions' => '3995 × 1804 × 1620 mm', 'bootSpace' => '382 L',
             'safety' => ['6 airbags standard', '360-degree camera', 'Blind-view monitor on select trims'],
@@ -155,7 +151,7 @@ return [
         [
             'slug' => 'tata-harrier', 'brand' => 'Tata Motors', 'model' => 'Harrier', 'bodyType' => 'SUV', 'fuel' => 'Diesel',
             'transmission' => '6-speed MT / 6-speed AT', 'seats' => 5, 'price' => 1549000, 'year' => 2025, 'status' => 'Available', 'popularity' => 90,
-            'image' => pexelsImg(11143602), 'gallery' => [pexelsImg(11143602)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Tata_Buzzard_Sport%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0651%29.jpg/1280px-Tata_Buzzard_Sport%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0651%29.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Tata_Buzzard_Sport%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0651%29.jpg/1280px-Tata_Buzzard_Sport%2C_GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0651%29.jpg'],
             'engine' => '2.0L Kryotec turbo diesel', 'power' => '167.6 bhp', 'torque' => '350 Nm', 'mileage' => 'Up to 16.8 km/l (claimed)', 'efficiencyValue' => 16.8,
             'dimensions' => '4605 × 1922 × 1718 mm', 'bootSpace' => '445 L',
             'safety' => ['Up to 7 airbags', 'Level 2 ADAS', '360-degree camera'],
@@ -166,7 +162,7 @@ return [
         [
             'slug' => 'mahindra-scorpio-n', 'brand' => 'Mahindra', 'model' => 'Scorpio-N', 'bodyType' => 'SUV', 'fuel' => 'Diesel',
             'transmission' => '6-speed MT / 6-speed AT', 'seats' => 7, 'price' => 1399000, 'year' => 2025, 'status' => 'Available', 'popularity' => 95,
-            'image' => pexelsImg(29057945), 'gallery' => [pexelsImg(29057945), pexelsImg(33983105)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2024_Mahindra_Scorpio_Z8L_front.jpg/1280px-2024_Mahindra_Scorpio_Z8L_front.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2024_Mahindra_Scorpio_Z8L_front.jpg/1280px-2024_Mahindra_Scorpio_Z8L_front.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/2024_Mahindra_Scorpio_Z8L_rear.jpg/1280px-2024_Mahindra_Scorpio_Z8L_rear.jpg'],
             'engine' => '2.0L turbo petrol / 2.2L diesel', 'power' => 'Up to 200 bhp', 'torque' => 'Up to 400 Nm', 'mileage' => 'Up to 15.4 km/l (indicative)', 'efficiencyValue' => 15.4,
             'dimensions' => '4662 × 1917 × 1857 mm', 'bootSpace' => '460 L (third row folded)',
             'safety' => ['Up to 6 airbags', 'Electronic stability control', 'Driver drowsiness detection'],
@@ -177,7 +173,7 @@ return [
         [
             'slug' => 'mahindra-xuv700', 'brand' => 'Mahindra', 'model' => 'XUV700', 'bodyType' => 'SUV', 'fuel' => 'Diesel',
             'transmission' => '6-speed MT / 6-speed AT', 'seats' => 7, 'price' => 1499000, 'year' => 2025, 'status' => 'Available', 'popularity' => 96,
-            'image' => pexelsImg(7402641), 'gallery' => [pexelsImg(7402641), pexelsImg(20696776)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/1280px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png/1280px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_front_view.png.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2021_Mahindra_XUV700_2.2_AX7_%28India%29_interior.png/1280px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_interior.png', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/2021_Mahindra_XUV700_2.2_AX7_%28India%29_rear_view.png/1280px-2021_Mahindra_XUV700_2.2_AX7_%28India%29_rear_view.png'],
             'engine' => '2.0L turbo petrol / 2.2L diesel', 'power' => 'Up to 197.3 bhp', 'torque' => 'Up to 450 Nm', 'mileage' => 'Up to 16.6 km/l (indicative)', 'efficiencyValue' => 16.6,
             'dimensions' => '4695 × 1890 × 1755 mm', 'bootSpace' => 'Flexible three-row layout',
             'safety' => ['Up to 7 airbags', 'Level 2 ADAS', '360-degree camera'],
@@ -188,7 +184,7 @@ return [
         [
             'slug' => 'mahindra-thar', 'brand' => 'Mahindra', 'model' => 'Thar', 'bodyType' => 'SUV', 'fuel' => 'Diesel',
             'transmission' => '6-speed MT / 6-speed AT', 'seats' => 4, 'price' => 1135000, 'year' => 2025, 'status' => 'Available', 'popularity' => 92,
-            'image' => pexelsImg(8337436), 'gallery' => [pexelsImg(8337436), pexelsImg(9550419)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda%2C_East_Singbhum_India_%28Ank_Kumar%2C_Infosys_limited%29_02_%28cropped%29.jpg/1280px-Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda%2C_East_Singbhum_India_%28Ank_Kumar%2C_Infosys_limited%29_02_%28cropped%29.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda%2C_East_Singbhum_India_%28Ank_Kumar%2C_Infosys_limited%29_02_%28cropped%29.jpg/1280px-Mahindra_Thar_SUV_in_%22Red_Rage%22_color_at_Ashiana_Brahmanda%2C_East_Singbhum_India_%28Ank_Kumar%2C_Infosys_limited%29_02_%28cropped%29.jpg'],
             'engine' => '1.5L / 2.2L diesel / 2.0L petrol', 'power' => 'Up to 150 bhp', 'torque' => 'Up to 320 Nm', 'mileage' => 'Up to 15.2 km/l (indicative)', 'efficiencyValue' => 15.2,
             'dimensions' => '3985 × 1855 × 1844 mm', 'bootSpace' => 'Flexible rear luggage area',
             'safety' => ['Dual front airbags', 'Electronic stability control', 'Roll cage'],
@@ -199,7 +195,7 @@ return [
         [
             'slug' => 'mahindra-xuv-3xo', 'brand' => 'Mahindra', 'model' => 'XUV 3XO', 'bodyType' => 'SUV', 'fuel' => 'Petrol',
             'transmission' => '6-speed MT / AT / AMT', 'seats' => 5, 'price' => 799000, 'year' => 2025, 'status' => 'Available', 'popularity' => 91,
-            'image' => pexelsImg(20696776), 'gallery' => [pexelsImg(20696776)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/2025_Mahindra_XUV_3XO_AX7L_front.jpg/1280px-2025_Mahindra_XUV_3XO_AX7L_front.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/2025_Mahindra_XUV_3XO_AX7L_front.jpg/1280px-2025_Mahindra_XUV_3XO_AX7L_front.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/2025_Mahindra_XUV_3XO_AX7L_rear.jpg/1280px-2025_Mahindra_XUV_3XO_AX7L_rear.jpg'],
             'engine' => '1.2L turbo petrol / 1.5L diesel', 'power' => 'Up to 128.7 bhp', 'torque' => 'Up to 300 Nm', 'mileage' => 'Up to 21.2 km/l (claimed)', 'efficiencyValue' => 21.2,
             'dimensions' => '3990 × 1821 × 1647 mm', 'bootSpace' => '364 L',
             'safety' => ['6 airbags standard', 'Level 2 ADAS on select trims', '360-degree camera'],
@@ -210,7 +206,7 @@ return [
         [
             'slug' => 'hyundai-creta', 'brand' => 'Hyundai', 'model' => 'Creta', 'bodyType' => 'SUV', 'fuel' => 'Petrol',
             'transmission' => '6-speed MT / IVT / AT / 7-speed DCT', 'seats' => 5, 'price' => 1111000, 'year' => 2025, 'status' => 'Available', 'popularity' => 99,
-            'image' => pexelsImg(30324869), 'gallery' => [pexelsImg(30324869)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/2024_Hyundai_Creta_1.5_MPi_SX%28O%29_%28India%29_front_view.png/1280px-2024_Hyundai_Creta_1.5_MPi_SX%28O%29_%28India%29_front_view.png.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/2024_Hyundai_Creta_1.5_MPi_SX%28O%29_%28India%29_front_view.png/1280px-2024_Hyundai_Creta_1.5_MPi_SX%28O%29_%28India%29_front_view.png.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2021_Hyundai_Creta_1.5_Trend_%28SU2id%2C_Indonesia%29_interior.jpg/1280px-2021_Hyundai_Creta_1.5_Trend_%28SU2id%2C_Indonesia%29_interior.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/2021_Hyundai_Creta_1.5_Trend_%28SU2id%2C_Indonesia%29_Smartstream_G1.5_MPi_%28G4FL%29_engine.jpg/1280px-2021_Hyundai_Creta_1.5_Trend_%28SU2id%2C_Indonesia%29_Smartstream_G1.5_MPi_%28G4FL%29_engine.jpg'],
             'engine' => '1.5L petrol / turbo petrol / diesel', 'power' => 'Up to 157.6 bhp', 'torque' => 'Up to 253 Nm', 'mileage' => 'Up to 21.8 km/l (claimed)', 'efficiencyValue' => 21.8,
             'dimensions' => '4330 × 1790 × 1635 mm', 'bootSpace' => '433 L',
             'safety' => ['6 airbags standard', 'Hyundai SmartSense Level 2 ADAS', '360-degree camera'],
@@ -221,7 +217,7 @@ return [
         [
             'slug' => 'kia-seltos', 'brand' => 'Kia', 'model' => 'Seltos', 'bodyType' => 'SUV', 'fuel' => 'Petrol',
             'transmission' => '6-speed MT / IVT / AT / 7-speed DCT', 'seats' => 5, 'price' => 1130000, 'year' => 2025, 'status' => 'Available', 'popularity' => 94,
-            'image' => pexelsImg(13061032), 'gallery' => [pexelsImg(13061032), pexelsImg(15970719), pexelsImg(37815985)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kia_Seltos_SP2_PE_Snow_White_Pearl_%2817%29_%28cropped%29.jpg/1280px-Kia_Seltos_SP2_PE_Snow_White_Pearl_%2817%29_%28cropped%29.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Kia_Seltos_SP2_PE_Snow_White_Pearl_%2817%29_%28cropped%29.jpg/1280px-Kia_Seltos_SP2_PE_Snow_White_Pearl_%2817%29_%28cropped%29.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/2020_KIA_SELTOS_INTERIOR_IN_BRUNEI.jpg/1280px-2020_KIA_SELTOS_INTERIOR_IN_BRUNEI.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/2020_Kia_Seltos_SX_-_Engine.jpg/1280px-2020_Kia_Seltos_SX_-_Engine.jpg'],
             'engine' => '1.5L petrol / turbo petrol / diesel', 'power' => 'Up to 157.8 bhp', 'torque' => 'Up to 253 Nm', 'mileage' => 'Up to 20.7 km/l (claimed)', 'efficiencyValue' => 20.7,
             'dimensions' => '4365 × 1800 × 1645 mm', 'bootSpace' => '433 L',
             'safety' => ['6 airbags standard', 'Level 2 ADAS on select trims', 'Blind-view monitor'],
@@ -232,7 +228,7 @@ return [
         [
             'slug' => 'toyota-fortuner', 'brand' => 'Toyota', 'model' => 'Fortuner', 'bodyType' => 'SUV', 'fuel' => 'Diesel',
             'transmission' => '6-speed MT / 6-speed AT', 'seats' => 7, 'price' => 3365000, 'year' => 2025, 'status' => 'Available', 'popularity' => 93,
-            'image' => pexelsImg(11143608), 'gallery' => [pexelsImg(11143608), pexelsImg(11143602), pexelsImg(32340203)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/2021_Toyota_Fortuner_SRZ_2.7_4x2_%28Indonesia%29_front_view_01.jpg/1280px-2021_Toyota_Fortuner_SRZ_2.7_4x2_%28Indonesia%29_front_view_01.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/2021_Toyota_Fortuner_SRZ_2.7_4x2_%28Indonesia%29_front_view_01.jpg/1280px-2021_Toyota_Fortuner_SRZ_2.7_4x2_%28Indonesia%29_front_view_01.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Toyota_Fortuner_interior.jpg/1280px-Toyota_Fortuner_interior.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/2022_Toyota_Fortuner_2.8_VRZ_GR_Sport_4x2_GUN166R_1GD-FTV_engine_%2820220317%29.jpg/1280px-2022_Toyota_Fortuner_2.8_VRZ_GR_Sport_4x2_GUN166R_1GD-FTV_engine_%2820220317%29.jpg'],
             'engine' => '2.7L petrol / 2.8L turbo diesel', 'power' => 'Up to 201.2 bhp', 'torque' => 'Up to 500 Nm', 'mileage' => 'Up to 14.4 km/l (indicative)', 'efficiencyValue' => 14.4,
             'dimensions' => '4795 × 1855 × 1835 mm', 'bootSpace' => '296 L (all rows up)',
             'safety' => ['7 airbags', 'Vehicle stability control', 'Downhill assist control'],
@@ -243,7 +239,7 @@ return [
         [
             'slug' => 'maruti-suzuki-grand-vitara', 'brand' => 'Maruti Suzuki', 'model' => 'Grand Vitara', 'bodyType' => 'SUV', 'fuel' => 'Hybrid',
             'transmission' => '5-speed MT / 6-speed AT / e-CVT', 'seats' => 5, 'price' => 1099000, 'year' => 2025, 'status' => 'Available', 'popularity' => 88,
-            'image' => pexelsImg(17534546), 'gallery' => [pexelsImg(17534546)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/2022_Maruti_Suzuki_Grand_Vitara_Zeta_Smart_Hybrid_%28India%29_front_view.jpg/1280px-2022_Maruti_Suzuki_Grand_Vitara_Zeta_Smart_Hybrid_%28India%29_front_view.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/2022_Maruti_Suzuki_Grand_Vitara_Zeta_Smart_Hybrid_%28India%29_front_view.jpg/1280px-2022_Maruti_Suzuki_Grand_Vitara_Zeta_Smart_Hybrid_%28India%29_front_view.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/2023_Suzuki_Grand_Vitara_GX_Smart_Hybrid_interior_%28Indonesia%29.jpg/1280px-2023_Suzuki_Grand_Vitara_GX_Smart_Hybrid_interior_%28Indonesia%29.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Engine_bay_of_Suzuki_Grand_Vitara_during_GIIAS_2026_in_Bandung_20260911_173835.jpg/1280px-Engine_bay_of_Suzuki_Grand_Vitara_during_GIIAS_2026_in_Bandung_20260911_173835.jpg'],
             'engine' => '1.5L mild hybrid / strong hybrid / CNG', 'power' => 'Up to 114.4 bhp combined', 'torque' => '141 Nm (engine, strong hybrid)', 'mileage' => 'Up to 27.97 km/l (claimed)', 'efficiencyValue' => 27.97,
             'dimensions' => '4345 × 1795 × 1645 mm', 'bootSpace' => 'Up to 373 L (variant dependent)',
             'safety' => ['6 airbags', '360-degree camera', 'All-wheel disc brakes on hybrid'],
@@ -254,7 +250,7 @@ return [
         [
             'slug' => 'toyota-innova-hycross', 'brand' => 'Toyota', 'model' => 'Innova Hycross', 'bodyType' => 'MPV', 'fuel' => 'Hybrid',
             'transmission' => 'CVT / e-CVT', 'seats' => 7, 'price' => 1915000, 'year' => 2025, 'status' => 'Available', 'popularity' => 92,
-            'image' => pexelsImg(14825003), 'gallery' => [pexelsImg(14825003)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Toyota_Innova_Zenix_2.0_V_%28III%29_%E2%80%93_f_22032025.jpg/1280px-Toyota_Innova_Zenix_2.0_V_%28III%29_%E2%80%93_f_22032025.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Toyota_Innova_Zenix_2.0_V_%28III%29_%E2%80%93_f_22032025.jpg/1280px-Toyota_Innova_Zenix_2.0_V_%28III%29_%E2%80%93_f_22032025.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Toyota_Zenix_MAGH10_2.0_Q_HEV_interior.jpg/1280px-Toyota_Zenix_MAGH10_2.0_Q_HEV_interior.jpg'],
             'engine' => '2.0L petrol / 2.0L strong hybrid', 'power' => 'Up to 183.7 bhp combined', 'torque' => '188 Nm (engine)', 'mileage' => 'Up to 23.24 km/l (claimed)', 'efficiencyValue' => 23.24,
             'dimensions' => '4755 × 1845 × 1795 mm', 'bootSpace' => 'Flexible three-row luggage area',
             'safety' => ['6 airbags', 'Toyota Safety Sense ADAS', '360-degree camera'],
@@ -265,7 +261,7 @@ return [
         [
             'slug' => 'tata-nexon-ev', 'brand' => 'Tata Motors', 'model' => 'Nexon EV', 'bodyType' => 'SUV', 'fuel' => 'Electric',
             'transmission' => 'Single-speed automatic', 'seats' => 5, 'price' => 1249000, 'year' => 2025, 'status' => 'Available', 'popularity' => 91,
-            'image' => pexelsImg(3846205), 'gallery' => [pexelsImg(3846205)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/2020_Tata_Nexon_EV_%28India%29_front_view.png/1280px-2020_Tata_Nexon_EV_%28India%29_front_view.png.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/2020_Tata_Nexon_EV_%28India%29_front_view.png/1280px-2020_Tata_Nexon_EV_%28India%29_front_view.png.jpg'],
             'engine' => 'Permanent magnet synchronous motor', 'power' => 'Up to 143 bhp', 'torque' => '215 Nm', 'mileage' => 'Up to 489 km claimed range', 'efficiencyValue' => 489,
             'dimensions' => '3994 × 1811 × 1616 mm', 'bootSpace' => '350 L',
             'safety' => ['6 airbags', 'Electronic stability program', '360-degree camera'],
@@ -276,7 +272,7 @@ return [
         [
             'slug' => 'tata-punch-ev', 'brand' => 'Tata Motors', 'model' => 'Punch EV', 'bodyType' => 'SUV', 'fuel' => 'Electric',
             'transmission' => 'Single-speed automatic', 'seats' => 5, 'price' => 999000, 'year' => 2025, 'status' => 'Available', 'popularity' => 85,
-            'image' => pexelsImg(20000977), 'gallery' => [pexelsImg(20000977)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Tata_punch.ev.jpg/1280px-Tata_punch.ev.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Tata_punch.ev.jpg/1280px-Tata_punch.ev.jpg'],
             'engine' => 'Permanent magnet synchronous motor', 'power' => 'Up to 120.7 bhp', 'torque' => '190 Nm', 'mileage' => 'Up to 421 km claimed range', 'efficiencyValue' => 421,
             'dimensions' => '3857 × 1742 × 1633 mm', 'bootSpace' => '366 L + frunk',
             'safety' => ['6 airbags standard', 'Electronic stability program', '360-degree camera'],
@@ -287,7 +283,7 @@ return [
         [
             'slug' => 'mg-windsor-ev', 'brand' => 'MG Motor', 'model' => 'Windsor EV', 'bodyType' => 'MPV', 'fuel' => 'Electric',
             'transmission' => 'Single-speed automatic', 'seats' => 5, 'price' => 1400000, 'year' => 2025, 'status' => 'New launch', 'popularity' => 90,
-            'image' => pexelsImg(9799740), 'gallery' => [pexelsImg(9799740)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Baojun_Yunduo_010.jpg/1280px-Baojun_Yunduo_010.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Baojun_Yunduo_010.jpg/1280px-Baojun_Yunduo_010.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/2024_Wuling_Cloud_EV_Interior.jpg/1280px-2024_Wuling_Cloud_EV_Interior.jpg'],
             'engine' => 'Permanent magnet synchronous motor', 'power' => '134 bhp', 'torque' => '200 Nm', 'mileage' => 'Up to 449 km claimed range', 'efficiencyValue' => 449,
             'dimensions' => '4295 × 1850 × 1677 mm', 'bootSpace' => '604 L',
             'safety' => ['6 airbags', 'Electronic stability control', '360-degree camera'],
@@ -298,7 +294,7 @@ return [
         [
             'slug' => 'mahindra-be-6', 'brand' => 'Mahindra', 'model' => 'BE 6', 'bodyType' => 'SUV', 'fuel' => 'Electric',
             'transmission' => 'Single-speed automatic', 'seats' => 5, 'price' => 1890000, 'year' => 2025, 'status' => 'New launch', 'popularity' => 94,
-            'image' => pexelsImg(35736778), 'gallery' => [pexelsImg(35736778)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Mahindra_BE6_pic_1_%28cropped%29.jpg/1280px-Mahindra_BE6_pic_1_%28cropped%29.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Mahindra_BE6_pic_1_%28cropped%29.jpg/1280px-Mahindra_BE6_pic_1_%28cropped%29.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Mahindra_BE6_pic_2.jpg/1280px-Mahindra_BE6_pic_2.jpg'],
             'engine' => 'INGLO rear-mounted electric motor', 'power' => 'Up to 282 bhp', 'torque' => '380 Nm', 'mileage' => 'Up to 682 km claimed range', 'efficiencyValue' => 682,
             'dimensions' => '4371 × 1907 × 1627 mm', 'bootSpace' => '455 L + frunk',
             'safety' => ['Up to 7 airbags', 'Level 2+ ADAS', '360-degree camera'],
@@ -309,7 +305,7 @@ return [
         [
             'slug' => 'mahindra-xev-9e', 'brand' => 'Mahindra', 'model' => 'XEV 9e', 'bodyType' => 'SUV', 'fuel' => 'Electric',
             'transmission' => 'Single-speed automatic', 'seats' => 5, 'price' => 2190000, 'year' => 2025, 'status' => 'New launch', 'popularity' => 95,
-            'image' => pexelsImg(35736784), 'gallery' => [pexelsImg(35736784)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Mahindra_XEV_9E.jpg/1280px-Mahindra_XEV_9E.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Mahindra_XEV_9E.jpg/1280px-Mahindra_XEV_9E.jpg'],
             'engine' => 'INGLO rear-mounted electric motor', 'power' => 'Up to 282 bhp', 'torque' => '380 Nm', 'mileage' => 'Up to 656 km claimed range', 'efficiencyValue' => 656,
             'dimensions' => '4789 × 1907 × 1694 mm', 'bootSpace' => '663 L + frunk',
             'safety' => ['Up to 7 airbags', 'Level 2+ ADAS', 'Driver monitoring system'],
@@ -320,7 +316,7 @@ return [
         [
             'slug' => 'hyundai-creta-electric', 'brand' => 'Hyundai', 'model' => 'Creta Electric', 'bodyType' => 'SUV', 'fuel' => 'Electric',
             'transmission' => 'Single-speed automatic', 'seats' => 5, 'price' => 1799000, 'year' => 2025, 'status' => 'New launch', 'popularity' => 93,
-            'image' => pexelsImg(17534546), 'gallery' => [pexelsImg(17534546)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Hyundai_Creta_Electric_SU2_EV_PE.jpg/1280px-Hyundai_Creta_Electric_SU2_EV_PE.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Hyundai_Creta_Electric_SU2_EV_PE.jpg/1280px-Hyundai_Creta_Electric_SU2_EV_PE.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Hyundai_Creta_Electric_SU2_EV_PE_%282%29.jpg/1280px-Hyundai_Creta_Electric_SU2_EV_PE_%282%29.jpg'],
             'engine' => 'Front-mounted permanent magnet motor', 'power' => 'Up to 169 bhp', 'torque' => '255 Nm (indicative)', 'mileage' => 'Up to 473 km claimed range', 'efficiencyValue' => 473,
             'dimensions' => '4340 × 1790 × 1655 mm', 'bootSpace' => '433 L + frunk',
             'safety' => ['6 airbags', 'Hyundai SmartSense ADAS', '360-degree camera'],
@@ -331,7 +327,7 @@ return [
         [
             'slug' => 'bmw-3-series', 'brand' => 'BMW India', 'model' => '3 Series', 'bodyType' => 'Sedan', 'fuel' => 'Petrol',
             'transmission' => '8-speed automatic', 'seats' => 5, 'price' => 6400000, 'year' => 2025, 'status' => 'Available', 'popularity' => 79,
-            'image' => pexelsImg(35493172), 'gallery' => [pexelsImg(35493172), pexelsImg(31983216), pexelsImg(28522338)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2019_BMW_318d_SE_Automatic_2.0_Front.jpg/1280px-2019_BMW_318d_SE_Automatic_2.0_Front.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2019_BMW_318d_SE_Automatic_2.0_Front.jpg/1280px-2019_BMW_318d_SE_Automatic_2.0_Front.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/BMW_G20_LCI_Sensatec_Perforated_Cognac_%286%29.jpg/1280px-BMW_G20_LCI_Sensatec_Perforated_Cognac_%286%29.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/BMW_B48_im_BMW-Museum_2018-06.jpg/1280px-BMW_B48_im_BMW-Museum_2018-06.jpg'],
             'engine' => '2.0L turbo petrol / diesel', 'power' => 'Up to 255 bhp', 'torque' => 'Up to 400 Nm', 'mileage' => 'Up to 19.6 km/l (claimed)', 'efficiencyValue' => 19.6,
             'dimensions' => '4713 × 1827 × 1440 mm', 'bootSpace' => '480 L',
             'safety' => ['6 airbags', 'Dynamic stability control', 'Attentiveness assistance'],
@@ -342,7 +338,7 @@ return [
         [
             'slug' => 'mercedes-benz-c-class', 'brand' => 'Mercedes-Benz India', 'model' => 'C-Class', 'bodyType' => 'Sedan', 'fuel' => 'Petrol',
             'transmission' => '9-speed automatic', 'seats' => 5, 'price' => 6100000, 'year' => 2025, 'status' => 'Available', 'popularity' => 80,
-            'image' => pexelsImg(16284837), 'gallery' => [pexelsImg(16284837), pexelsImg(27019870)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Mercedes-Benz_W206_IMG_5796.jpg/1280px-Mercedes-Benz_W206_IMG_5796.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Mercedes-Benz_W206_IMG_5796.jpg/1280px-Mercedes-Benz_W206_IMG_5796.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/The_interior_of_Mercedes-Benz_C_200_AVANTGARDE_%28W206%29.jpg/1280px-The_interior_of_Mercedes-Benz_C_200_AVANTGARDE_%28W206%29.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/The_engineroom_of_Mercedes-Benz_C_220d_AVANTGARDE_%28W206%29.jpg/1280px-The_engineroom_of_Mercedes-Benz_C_220d_AVANTGARDE_%28W206%29.jpg'],
             'engine' => '1.5L mild-hybrid petrol / 2.0L diesel', 'power' => 'Up to 201 bhp', 'torque' => 'Up to 440 Nm', 'mileage' => 'Up to 23 km/l (claimed, diesel)', 'efficiencyValue' => 23,
             'dimensions' => '4751 × 1820 × 1437 mm', 'bootSpace' => '455 L',
             'safety' => ['7 airbags', 'Active brake assist', 'Blind spot assist'],
@@ -353,7 +349,7 @@ return [
         [
             'slug' => 'audi-q3', 'brand' => 'Audi India', 'model' => 'Q3', 'bodyType' => 'SUV', 'fuel' => 'Petrol',
             'transmission' => '7-speed S tronic', 'seats' => 5, 'price' => 4600000, 'year' => 2025, 'status' => 'Available', 'popularity' => 77,
-            'image' => pexelsImg(31928397), 'gallery' => [pexelsImg(31928397), pexelsImg(13550778)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Audi_Q3_F3_DSC_7494.jpg/1280px-Audi_Q3_F3_DSC_7494.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Audi_Q3_F3_DSC_7494.jpg/1280px-Audi_Q3_F3_DSC_7494.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/2019_Audi_Q3_TFSi_35_Interior.jpg/1280px-2019_Audi_Q3_TFSi_35_Interior.jpg'],
             'engine' => '2.0L TFSI turbo petrol', 'power' => '187.7 bhp', 'torque' => '320 Nm', 'mileage' => 'Up to 14.9 km/l (claimed)', 'efficiencyValue' => 14.9,
             'dimensions' => '4482 × 1849 × 1607 mm', 'bootSpace' => '530 L',
             'safety' => ['6 airbags', 'Quattro traction management', 'Parking aid plus'],
@@ -364,7 +360,7 @@ return [
         [
             'slug' => 'renault-kiger', 'brand' => 'Renault', 'model' => 'Kiger', 'bodyType' => 'SUV', 'fuel' => 'Petrol',
             'transmission' => '5-speed MT / AMT / CVT', 'seats' => 5, 'price' => 610000, 'year' => 2025, 'status' => 'Available', 'popularity' => 74,
-            'image' => pexelsImg(16039981), 'gallery' => [pexelsImg(16039981)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Renault_Kiger_front_20230602.jpg/1280px-Renault_Kiger_front_20230602.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Renault_Kiger_front_20230602.jpg/1280px-Renault_Kiger_front_20230602.jpg', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/2021_Renault_Kiger_RXZ_%28India%29.png/1280px-2021_Renault_Kiger_RXZ_%28India%29.png'],
             'engine' => '1.0L naturally aspirated / turbo petrol', 'power' => 'Up to 98.6 bhp', 'torque' => 'Up to 160 Nm', 'mileage' => 'Up to 20.5 km/l (claimed)', 'efficiencyValue' => 20.5,
             'dimensions' => '3991 × 1750 × 1605 mm', 'bootSpace' => '405 L',
             'safety' => ['Up to 6 airbags', 'Electronic stability program', 'Hill-start assist'],
@@ -375,7 +371,7 @@ return [
         [
             'slug' => 'tata-sierra', 'brand' => 'Tata Motors', 'model' => 'Sierra', 'bodyType' => 'SUV', 'fuel' => 'Electric',
             'transmission' => 'Single-speed automatic (expected)', 'seats' => 5, 'price' => 1800000, 'year' => 2026, 'status' => 'Upcoming', 'popularity' => 96,
-            'image' => pexelsImg(4756885), 'gallery' => [pexelsImg(4756885)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Tata_Sierra_%28Yellow%29%2C_Bengaluru_%282026%29.jpg/1280px-Tata_Sierra_%28Yellow%29%2C_Bengaluru_%282026%29.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Tata_Sierra_%28Yellow%29%2C_Bengaluru_%282026%29.jpg/1280px-Tata_Sierra_%28Yellow%29%2C_Bengaluru_%282026%29.jpg'],
             'engine' => 'Born-electric powertrain (expected)', 'power' => 'To be officially confirmed', 'torque' => 'To be officially confirmed', 'mileage' => 'Range to be officially confirmed', 'efficiencyValue' => 0,
             'dimensions' => 'Production dimensions awaited', 'bootSpace' => 'To be announced',
             'safety' => ['Production safety equipment awaited', 'ADAS expected on select trims'],
@@ -386,7 +382,7 @@ return [
         [
             'slug' => 'renault-duster', 'brand' => 'Renault', 'model' => 'Duster', 'bodyType' => 'SUV', 'fuel' => 'Hybrid',
             'transmission' => 'Transmission details awaited', 'seats' => 5, 'price' => 1100000, 'year' => 2026, 'status' => 'Upcoming', 'popularity' => 89,
-            'image' => pexelsImg(39605386), 'gallery' => [pexelsImg(39605386)],
+            'image' => 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Dacia_Duster_III_IMG_8961.jpg/1280px-Dacia_Duster_III_IMG_8961.jpg', 'gallery' => ['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Dacia_Duster_III_IMG_8961.jpg/1280px-Dacia_Duster_III_IMG_8961.jpg'],
             'engine' => 'India powertrain line-up awaited', 'power' => 'To be officially confirmed', 'torque' => 'To be officially confirmed', 'mileage' => 'Efficiency to be officially confirmed', 'efficiencyValue' => 0,
             'dimensions' => 'India specifications awaited', 'bootSpace' => 'To be announced',
             'safety' => ['Production safety equipment awaited', 'Driver assistance specification pending'],

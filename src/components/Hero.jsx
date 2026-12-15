@@ -1,8 +1,8 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowRight, Calculator, Search, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, Calculator, Search } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { formatLakh } from "@/utils/formatters";
+import { scrollToId } from "@/utils/scrollNavigation";
 import { useGarage } from "./GarageProvider";
 
 export function Hero() {
@@ -23,7 +23,8 @@ export function Hero() {
   const copyY = useTransform(scrollYProgress, [0, 0.8], [0, reduceMotion ? 0 : -90]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.75], [1, reduceMotion ? 1 : 0.08]);
 
-  const heroCar = useMemo(() => cars.find((car) => car.slug === "kia-seltos") ?? cars[0], [cars]);
+  // Hero photograph: a complete car's front three-quarter view (never an engine/mechanical shot).
+  const heroCar = useMemo(() => cars.find((car) => car.slug === "mercedes-benz-c-class") ?? cars[0], [cars]);
   const bodyTypes = useMemo(() => Array.from(new Set(cars.map((car) => car.bodyType))).sort(), [cars]);
 
   function search(event) {
@@ -50,8 +51,8 @@ export function Hero() {
     <section className="cinematic-hero" ref={target}>
       <motion.div className="hero-media" style={{ scale: imageScale, y: imageY, clipPath }}>
         <img
-          src={heroCar?.gallery?.[2] ?? heroCar?.image}
-          alt="Kia Seltos driving through a contemporary architectural setting"
+          src={heroCar?.image}
+          alt={heroCar ? `${heroCar.brand} ${heroCar.model} front three-quarter view` : "Premium car photography"}
           className="fill-img"
         />
       </motion.div>
@@ -92,43 +93,6 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {heroCar && (
-          <motion.aside
-            className="hero-feature-panel glass-panel"
-            initial={{ opacity: 0, x: 45 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.9, duration: 0.8 }}
-            style={{ opacity: copyOpacity }}
-          >
-            <div className="hero-feature-head">
-              <span>IN FOCUS · 01</span>
-              <span className="live-dot">EDITOR&apos;S PICK</span>
-            </div>
-            <span className="hero-feature-brand">{heroCar.brand}</span>
-            <h2>{heroCar.model}</h2>
-            <div className="hero-feature-specs">
-              <span>
-                <small>POWERTRAIN</small>Petrol / Diesel
-              </span>
-              <span>
-                <small>SEATING</small>
-                {heroCar.seats} adults
-              </span>
-            </div>
-            <div className="hero-feature-price">
-              <span>
-                From <strong>{formatLakh(heroCar.price)}</strong>
-              </span>
-              <Link to={`/cars/${heroCar.slug}`} aria-label={`View ${heroCar.brand} ${heroCar.model}`}>
-                <ArrowRight />
-              </Link>
-            </div>
-            <p>
-              <ShieldCheck size={14} /> Indicative ex-showroom estimate
-            </p>
-          </motion.aside>
-        )}
-
         <motion.form
           className="hero-search glass-panel"
           onSubmit={search}
@@ -163,7 +127,17 @@ export function Hero() {
           </button>
         </motion.form>
       </div>
-      <motion.a href="#featured" className="hero-scroll" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}>
+      <motion.a
+        href="#featured"
+        className="hero-scroll"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.3 }}
+        onClick={(event) => {
+          event.preventDefault();
+          if (scrollToId("featured")) window.history.replaceState(null, "", "#featured");
+        }}
+      >
         <span>SCROLL TO DISCOVER</span>
         <i>
           <ArrowDown size={15} />

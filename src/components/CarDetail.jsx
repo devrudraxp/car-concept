@@ -17,7 +17,9 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { FALLBACK_CAR_IMAGE } from "@/data/cars";
 import { formatLakh, fullName } from "@/utils/formatters";
+import { scrollToId } from "@/utils/scrollNavigation";
 import { CarCard } from "./CarCard";
 import { EmiCalculator } from "./EmiCalculator";
 import { EnquiryForm, whatsappUrl } from "./EnquiryForm";
@@ -25,11 +27,27 @@ import { useGarage } from "./GarageProvider";
 import { RecentlyViewed } from "./RecentlyViewed";
 import { Reveal, SectionHeading } from "./Reveal";
 
+function galleryLabelFor(url) {
+  try {
+    const s = decodeURIComponent(url).toLowerCase();
+    if (/interior|dashboard|cockpit/.test(s)) return "Interior & dashboard";
+    if (/engine|engineroom|motorraum/.test(s)) return "Engine bay";
+    if (/rear/.test(s)) return "Rear view";
+  } catch {
+    // fall through to Exterior
+  }
+  return "Exterior";
+}
+
 export function CarDetail({ car, similar }) {
   const { wishlist, compare, toggleWishlist, toggleCompare, addRecentlyViewed, notify } = useGarage();
   const [activeImage, setActiveImage] = useState(0);
   const reduceMotion = useReducedMotion();
   const gallery = Array.isArray(car.gallery) && car.gallery.length > 0 ? car.gallery : [car.image];
+  const labelFor = (index) => car.galleryLabels?.[index] || galleryLabelFor(gallery[index] || "");
+  const activeLabel = labelFor(activeImage);
+  const activeCredit =
+    activeImage === 0 ? car.imageCredit : car.galleryCredits?.[activeImage - 1] || car.imageCredit;
   const saved = wishlist.includes(car.slug);
   const compared = compare.includes(car.slug);
 
@@ -94,8 +112,14 @@ export function CarDetail({ car, similar }) {
                     >
                       <img
                         src={gallery[activeImage]}
-                        alt={`${fullName(car)} — gallery view ${activeImage + 1}`}
+                        alt={`${fullName(car)} — ${activeLabel} photo (${activeImage + 1} of ${gallery.length})`}
                         className="fill-img"
+                        onError={(event) => {
+                          if (!event.currentTarget.dataset.fallback) {
+                            event.currentTarget.dataset.fallback = "1";
+                            event.currentTarget.src = FALLBACK_CAR_IMAGE;
+                          }
+                        }}
                       />
                     </motion.div>
                   </AnimatePresence>
@@ -127,14 +151,30 @@ export function CarDetail({ car, similar }) {
                         key={image}
                         className={index === activeImage ? "active" : ""}
                         onClick={() => setActiveImage(index)}
-                        aria-label={`Show image ${index + 1}`}
+                        aria-label={`Show ${labelFor(index)} photo ${index + 1} of ${gallery.length}`}
                       >
-                        <img src={image} alt="" className="fill-img" />
+                        <img
+                          src={image}
+                          alt=""
+                          className="fill-img"
+                          onError={(event) => {
+                            if (!event.currentTarget.dataset.fallback) {
+                              event.currentTarget.dataset.fallback = "1";
+                              event.currentTarget.src = FALLBACK_CAR_IMAGE;
+                            }
+                          }}
+                        />
                       </button>
                     ))}
                   </div>
                 )}
               </div>
+              {(activeCredit || gallery.length > 1) && (
+                <p style={{ fontSize: "0.82rem", opacity: 0.75, marginTop: "0.6rem", wordBreak: "break-word" }}>
+                  <strong>{activeLabel}</strong>
+                  {activeCredit ? ` — ${activeCredit}` : ""}
+                </p>
+              )}
             </div>
             <div className="col-lg-5">
               <motion.div
@@ -152,7 +192,7 @@ export function CarDetail({ car, similar }) {
                     <Share2 size={18} />
                   </button>
                 </div>
-                <span className="vehicle-brand">{car.brand}</span>
+                <span className="vehicle-brand">{car.brand}{car.color ? ` · ${car.color}` : ""}</span>
                 <h1>{car.model}</h1>
                 <p>{car.description}</p>
                 <div className="vehicle-price">
@@ -168,7 +208,14 @@ export function CarDetail({ car, similar }) {
                   state and variant.
                 </p>
                 <div className="vehicle-primary-actions">
-                  <a href="#enquiry" className="btn-gold">
+                  <a
+                    href="#enquiry"
+                    className="btn-gold"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      if (scrollToId("enquiry")) window.history.replaceState(null, "", "#enquiry");
+                    }}
+                  >
                     Enquire about this car <ArrowRight size={17} />
                   </a>
                   <button
@@ -189,7 +236,14 @@ export function CarDetail({ car, similar }) {
                   <ArrowRight size={15} />
                 </button>
                 {car.offerCheck && (
-                  <a className="offer-check-link" href="#enquiry">
+                  <a
+                    className="offer-check-link"
+                    href="#enquiry"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      if (scrollToId("enquiry")) window.history.replaceState(null, "", "#enquiry");
+                    }}
+                  >
                     <IndianRupee size={15} /> Request a current, itemised dealer offer
                   </a>
                 )}
@@ -212,11 +266,24 @@ export function CarDetail({ car, similar }) {
 
       <nav className="vehicle-anchor-nav" aria-label="Vehicle page sections">
         <div className="container-xxl">
-          <a href="#overview">Overview</a>
-          <a href="#specifications">Specifications</a>
-          <a href="#safety">Safety</a>
-          <a href="#emi">EMI calculator</a>
-          <a href="#enquiry">Enquiry</a>
+          {[
+            ["overview", "Overview"],
+            ["specifications", "Specifications"],
+            ["safety", "Safety"],
+            ["emi", "EMI calculator"],
+            ["enquiry", "Enquiry"],
+          ].map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={(event) => {
+                event.preventDefault();
+                if (scrollToId(id)) window.history.replaceState(null, "", `#${id}`);
+              }}
+            >
+              {label}
+            </a>
+          ))}
         </div>
       </nav>
 

@@ -39,7 +39,26 @@ export function GarageProvider({ children }) {
     try {
       const res = await carService.list({ limit: 100 });
       if (Array.isArray(res.items) && res.items.length > 0) {
-        setCars(res.items);
+        // API supplies catalogue scalars (price, specs, status). The curated
+        // frontend gallery (5–6 verified photos per car, front view first) is
+        // authoritative for imagery, so it always wins where a slug matches —
+        // this also keeps engine/mechanical shots out of every gallery.
+        const fallbackBySlug = new Map(fallbackCars.map((car) => [car.slug, car]));
+        setCars(
+          res.items.map((item) => {
+            const fallback = fallbackBySlug.get(item.slug);
+            if (!fallback) return item;
+            return {
+              ...item,
+              image: fallback.image,
+              gallery: fallback.gallery,
+              galleryLabels: fallback.galleryLabels,
+              galleryCredits: fallback.galleryCredits,
+              imageCredit: fallback.imageCredit,
+              color: fallback.color ?? item.color,
+            };
+          })
+        );
         setCarsLoadedFromApi(true);
       }
     } catch {

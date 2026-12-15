@@ -60,19 +60,45 @@ require_once $basePath . '/config/app.php';
 require_once $basePath . '/config/database.php';
 require_once $basePath . '/routes/api.php';
 
+// JSON error handlers must be registered BEFORE config/CORS/session setup:
+// any throwable there previously leaked an HTML 500 page, which the frontend
+// surfaces as a bare "Request failed with status code 500".
+set_exception_handler(static function (Throwable $e): void {
+    try {
+        Logger::error('Unhandled API exception', [
+            'type' => get_class($e),
+            'message' => $e->getMessage(),
+            'file' => basename($e->getFile()),
+            'line' => $e->getLine(),
+        ]);
+    } catch (Throwable) {
+        // Logging must never mask the JSON error response.
+    }
+    Response::error('An unexpected server error occurred. Please try again.', 500);
+});
+
+register_shutdown_function(static function (): void {
+    $error = error_get_last();
+    if ($error === null || !in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR], true)) {
+        return;
+    }
+    try {
+        Logger::error('Fatal API error', [
+            'type' => (string) $error['type'],
+            'message' => $error['message'],
+            'file' => basename($error['file']),
+            'line' => $error['line'],
+        ]);
+    } catch (Throwable) {
+    }
+    if (!headers_sent()) {
+        Response::error('An unexpected server error occurred. Please try again.', 500);
+    }
+});
+
 AppConfig::init($basePath);
 CorsMiddleware::handle();
 AppConfig::startSession();
-
-set_exception_handler(static function (Throwable $e): void {
-    Logger::error('Unhandled API exception', [
-        'type' => get_class($e),
-        'message' => $e->getMessage(),
-        'file' => basename($e->getFile()),
-        'line' => $e->getLine(),
-    ]);
-    Response::error('An unexpected server error occurred. Please try again.', 500);
-});
 
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 if ($method === 'POST' && isset($_POST['_method'])) {

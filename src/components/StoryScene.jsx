@@ -26,11 +26,11 @@ export function StoryScene() {
 
   const stageCars = useMemo(() => {
     const pick = (slug, fallbackIdx) => cars.find((c) => c.slug === slug) ?? cars[fallbackIdx] ?? cars[0];
-    return [pick("tata-nexon", 0), pick("hyundai-creta-electric", 1), pick("kia-seltos", 2)];
+    return [pick("tata-nexon", 0), pick("hyundai-creta-electric", 1), pick("mahindra-xuv700", 2)];
   }, [cars]);
 
   return (
-    <section className="story-scene" ref={ref}>
+    <section className="story-scene" id="story" ref={ref}>
       <div className="story-sticky container-xxl">
         <motion.div className="story-intro" style={{ opacity: introOpacity }}>
           <span className="eyebrow">
@@ -73,7 +73,7 @@ export function StoryScene() {
             style={{ x: rightX, opacity: sideOpacity, rotate: reduceMotion ? 0 : 4 }}
           >
             <div className="story-panel-image">
-              <img src={stageCars[2]?.image} alt="Decision stage with Kia Seltos editorial imagery" className="fill-img" />
+              <img src={stageCars[2]?.image} alt="Decision stage with Mahindra XUV700 editorial imagery" className="fill-img" />
             </div>
             <div className="story-panel-copy">
               <span>03 · DECIDE</span>
